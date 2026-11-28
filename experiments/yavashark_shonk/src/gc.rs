@@ -8,10 +8,9 @@ trait Tracer {
 trait GCable: Trace {
     type Type;
 
-    fn move_to(self, location: NonNull<()>) {
+    fn move_to(this: NonNull<Self>, location: NonNull<Self>) where Self: Sized {
         unsafe {
-            let ptr = NonNull::from(&self).cast::<Self::Type>();
-            std::ptr::copy_nonoverlapping(ptr.as_ptr(), location.as_ptr() as *mut Self::Type, 1);
+            std::ptr::copy_nonoverlapping(this.as_ptr(), location.as_ptr(), 1);
         }
     }
 }
