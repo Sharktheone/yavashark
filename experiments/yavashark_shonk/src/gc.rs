@@ -2,7 +2,7 @@ use std::ops::Deref;
 use std::ptr::NonNull;
 
 trait Tracer {
-    fn trace<T: Trace>(&mut self, value: &T);
+    fn trace(&mut self, ptr: Value);
 }
 
 trait GCable: Trace {
