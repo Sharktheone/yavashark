@@ -8,7 +8,10 @@ trait Tracer {
 trait GCable: Trace {
     type Type;
 
-    fn move_to(this: NonNull<Self>, location: NonNull<Self>) where Self: Sized {
+    fn move_to(this: NonNull<Self>, location: NonNull<Self>)
+    where
+        Self: Sized,
+    {
         unsafe {
             std::ptr::copy_nonoverlapping(this.as_ptr(), location.as_ptr(), 1);
         }
@@ -71,7 +74,7 @@ impl<T: GCable> Deref for Gc<T> {
     type Target = T;
 
     fn deref(&self) -> &Self::Target {
-        unsafe { &(*self.ptr.as_ptr()).value}
+        unsafe { &(*self.ptr.as_ptr()).value }
     }
 }
 

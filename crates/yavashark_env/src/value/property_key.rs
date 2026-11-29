@@ -351,7 +351,8 @@ impl InternalPropertyKey {
         //TODO: this is a hack, we should not parse strings to usize
     }
 
-    #[allow(clippy::should_implement_trait)] //TODO: we should actrually implement that but we might want to wait until the never type is fully here (it is in 1.100) and we can unwrap it safely
+    #[allow(clippy::should_implement_trait)]
+    //TODO: we should actrually implement that but we might want to wait until the never type is fully here (it is in 1.100) and we can unwrap it safely
     #[must_use]
     pub fn from_str(s: &str) -> Self {
         if s.starts_with('+') || s.starts_with('-') {
