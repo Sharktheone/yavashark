@@ -13,6 +13,7 @@ pub enum Expr<'a> {
     BigInt(Atom),
     RegExp(&'a Regex),
     Template(&'a Template<'a>),
+    TaggedTemplate(&'a TaggedTemplate<'a>),
     Ident(Atom),
     MetaProp(&'a MetaProp),
     Super(&'a SuperProp),
@@ -30,7 +31,6 @@ pub enum Expr<'a> {
     New(&'a New<'a>),
     Object(&'a Object<'a>),
     Sequence(&'a Sequence<'a>),
-    TaggedTemplate(&'a TaggedTemplate<'a>),
     This,
     Unary(&'a Unary<'a>),
     Update(&'a Update<'a>),
@@ -51,4 +51,18 @@ const _: () = {
 pub struct Template<'a> {
     pub quasis: &'a [Atom], // Theoretically a quasi but we don't need the raw ones
     pub exprs: &'a [Expr<'a>],
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct TaggedTemplate<'a> {
+    pub tag: Expr<'a>,
+    pub quasis: &'a [Quasi],
+    pub exprs: &'a [Expr<'a>],
+}
+
+
+#[derive(Debug, Clone, Copy)]
+pub struct Quasi {
+    pub cooked: Option<Atom>,
+    pub raw: Atom,
 }
