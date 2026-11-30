@@ -45,3 +45,10 @@ const _: () = {
     assert!(size_of::<Expr<'static>>() == 16, "Expr must be 16 bytes");
     assert!(size_of::<Expr<'static>>() == size_of::<Option<Expr<'static>>>());
 };
+
+
+#[derive(Debug, Clone, Copy)]
+pub struct Template<'a> {
+    pub quasis: &'a [Atom], // Theoretically a quasi but we don't need the raw ones
+    pub exprs: &'a [Expr<'a>],
+}
