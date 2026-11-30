@@ -7,7 +7,6 @@ edition = "2024"
 bumpalo = { version = "3.20.2" }
 yavashark_string = { path = "../../crates/yavashark_string" }
 num-bigint = "0.4.6"
-regress = "0.12.0"
 
 [lints]
 workspace = true
