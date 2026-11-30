@@ -1,6 +1,5 @@
 use crate::FuncId;
 use crate::atom::Atom;
-use regress::Regex;
 
 #[derive(Debug, Clone, Copy)]
 pub enum Expr<'a> {
@@ -47,6 +46,11 @@ const _: () = {
     assert!(size_of::<Expr<'static>>() == size_of::<Option<Expr<'static>>>());
 };
 
+
+struct Regex {
+    pattern: Atom,
+    flags: Atom,
+}
 
 #[derive(Debug, Clone, Copy)]
 pub struct Template<'a> {
