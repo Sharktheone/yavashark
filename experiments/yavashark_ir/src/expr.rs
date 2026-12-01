@@ -23,7 +23,7 @@ pub enum Expr<'a> {
     Await(&'a Self),
     Binary(&'a Binary<'a>),
     Call(&'a Call<'a>),
-    Chain(&'a Chain<'a>),
+    Chain(&'a Self),
     Class(&'a Class<'a>),
     Conditional(&'a Conditional<'a>),
     Function(FuncId),
