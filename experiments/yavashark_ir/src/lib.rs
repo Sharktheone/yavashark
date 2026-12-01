@@ -4,6 +4,7 @@ mod atom;
 mod expr;
 mod span;
 mod statement;
+mod thin_slice;
 
 pub use atom::*;
 pub use expr::*;

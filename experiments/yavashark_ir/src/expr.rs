@@ -1,4 +1,4 @@
-use crate::FuncId;
+use crate::{FuncId, Pat};
 use crate::atom::Atom;
 use crate::thin_slice::ThinSlice;
 
@@ -48,9 +48,10 @@ const _: () = {
 };
 
 
+#[derive(Debug, Clone, Copy)]
 struct Regex {
-    pattern: Atom,
-    flags: Atom,
+    pub pattern: Atom,
+    pub flags: Atom,
 }
 
 #[derive(Debug, Clone, Copy)]
