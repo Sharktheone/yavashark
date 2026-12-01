@@ -20,6 +20,7 @@ pub enum Expr<'a> {
     Super(&'a SuperProp),
     Array(ThinSlice<'a, Option<Arg<'a>>>),
     Assignment(&'a Assign<'a>),
+    Await(&'a Self),
     Binary(&'a Binary<'a>),
     Call(&'a Call<'a>),
     Chain(&'a Chain<'a>),
