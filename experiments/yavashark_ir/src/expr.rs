@@ -18,10 +18,8 @@ pub enum Expr<'a> {
     NewTarget,
     ImportMeta,
     Super(&'a SuperProp),
-    Array(&'a Array<'a>),
-    Assignment(&'a Assignment<'a>),
-    Await(&'a Await<'a>),
     Array(ThinSlice<'a, Option<Arg<'a>>>),
+    Assignment(&'a Assign<'a>),
     Binary(&'a Binary<'a>),
     Call(&'a Call<'a>),
     Chain(&'a Chain<'a>),
@@ -77,4 +75,44 @@ pub struct Quasi {
 pub struct Arg <'a> {
     pub expr: Expr<'a>,
     pub spread: bool,
+}
+pub enum AssignOp {
+    /// `=`
+    Assign,
+    /// `+=`
+    Add,
+    /// `-=`
+    Sub,
+    /// `*=`
+    Mul,
+    /// `/=`
+    Div,
+    /// `%=`
+    Mod,
+    /// `**=`
+    Exp,
+    /// `<<=`
+    LShift,
+    /// `>>=`
+    RShift,
+    /// `>>>=`
+    URShift,
+    /// `|=`
+    BOr,
+    /// `^=`
+    BXor,
+    /// `&=`
+    BAnd,
+    /// `||=`
+    LOr,
+    /// `&&=`
+    LAnd,
+    /// `??=`
+    LNull,
+}
+
+pub struct Assign<'a> {
+    pub op: AssignOp,
+    pub target: Pat<'a>,
+    pub value: Expr<'a>,
 }
