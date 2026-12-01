@@ -1,5 +1,6 @@
 use crate::FuncId;
 use crate::atom::Atom;
+use crate::thin_slice::ThinSlice;
 
 #[derive(Debug, Clone, Copy)]
 pub enum Expr<'a> {
@@ -20,6 +21,7 @@ pub enum Expr<'a> {
     Array(&'a Array<'a>),
     Assignment(&'a Assignment<'a>),
     Await(&'a Await<'a>),
+    Array(ThinSlice<'a, Option<Arg<'a>>>),
     Binary(&'a Binary<'a>),
     Call(&'a Call<'a>),
     Chain(&'a Chain<'a>),
@@ -70,4 +72,9 @@ pub struct TaggedTemplate<'a> {
 pub struct Quasi {
     pub cooked: Option<Atom>,
     pub raw: Atom,
+}
+
+pub struct Arg <'a> {
+    pub expr: Expr<'a>,
+    pub spread: bool,
 }
