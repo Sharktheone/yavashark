@@ -38,8 +38,6 @@ pub enum Expr<'a> {
     Yield(&'a Yield<'a>),
     PrivateIn(&'a PrivateIn<'a>),
     Member(&'a Member<'a>),
-    ComputedMember(&'a ComputedMember<'a>),
-    PrivateField(&'a PrivateField<'a>),
 }
 
 const _: () = {
