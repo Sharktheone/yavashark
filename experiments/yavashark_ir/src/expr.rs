@@ -116,3 +116,63 @@ pub struct Assign<'a> {
     pub target: Pat<'a>,
     pub value: Expr<'a>,
 }
+
+pub enum BinaryOp {
+    /// `==`
+    Eq,
+    /// `!=`
+    NotEq,
+    /// `===`
+    StrictEq,
+    /// `!==`
+    StrictNotEq,
+    /// `<`
+    Lt,
+    /// `<=`
+    LtEq,
+    /// `>`
+    Gt,
+    /// `>=`
+    GtEq,
+    /// `+`
+    Add,
+    /// `-`
+    Sub,
+    /// `*`
+    Mul,
+    /// `/`
+    Div,
+    /// `%`
+    Mod,
+    /// `**`
+    Exp,
+    /// `<<`
+    LShift,
+    /// `>>`
+    RShift,
+    /// `>>>`
+    URShift,
+    /// `|`
+    BOr,
+    /// `^`
+    BXor,
+    /// `&`
+    BAnd,
+    /// `||`
+    LOr,
+    /// `&&`
+    LAnd,
+    /// `??`
+    LNull,
+    /// `in`
+    In,
+    /// `instanceof`
+    InstanceOf,
+}
+
+pub struct Binary<'a> {
+    pub op: BinaryOp,
+    pub left: Expr<'a>,
+    pub right: Expr<'a>,
+}
+
