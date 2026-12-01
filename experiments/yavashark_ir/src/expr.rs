@@ -1,4 +1,4 @@
-use crate::{FuncId, Pat};
+use crate::{Class, FuncId, Ident, MethodKind, Pat, PropKey};
 use crate::atom::Atom;
 use crate::thin_slice::ThinSlice;
 
@@ -23,7 +23,7 @@ pub enum Expr<'a> {
     Await(&'a Self),
     Binary(&'a Binary<'a>),
     Call(&'a Call<'a>),
-    Chain(&'a Self),
+    Chain(&'a Self), //TODO: in theory we could save a few bytes by using different types since we have optional for all Calls and Members
     Class(&'a Class<'a>),
     Conditional(&'a Cond<'a>),
     Function(FuncId),
@@ -46,7 +46,7 @@ const _: () = {
 
 
 #[derive(Debug, Clone, Copy)]
-struct Regex {
+pub struct Regex {
     pub pattern: Atom,
     pub flags: Atom,
 }
@@ -71,10 +71,18 @@ pub struct Quasi {
     pub raw: Atom,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub struct Arg <'a> {
     pub expr: Expr<'a>,
     pub spread: bool,
 }
+
+const _: () = {
+    assert!(size_of::<Arg<'static>>() == 24, "Arg must be 16 bytes");
+    assert!(size_of::<Arg<'static>>() == size_of::<Option<Arg<'static>>>(), "Arg must be the same size as Expr");
+};
+
+#[derive(Debug, Clone, Copy)]
 pub enum AssignOp {
     /// `=`
     Assign,
@@ -110,12 +118,14 @@ pub enum AssignOp {
     LNull,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub struct Assign<'a> {
     pub op: AssignOp,
     pub target: Pat<'a>,
     pub value: Expr<'a>,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub enum BinaryOp {
     /// `==`
     Eq,
@@ -169,6 +179,7 @@ pub enum BinaryOp {
     InstanceOf,
 }
 
+#[derive(Debug, Clone, Copy)]
 pub struct Binary<'a> {
     pub op: BinaryOp,
     pub left: Expr<'a>,
