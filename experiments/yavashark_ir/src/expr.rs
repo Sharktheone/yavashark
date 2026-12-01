@@ -28,7 +28,6 @@ pub enum Expr<'a> {
     Conditional(&'a Cond<'a>),
     Function(FuncId),
     Import(&'a Import<'a>),
-    Logical(&'a Logical<'a>),
     New(&'a New<'a>),
     Object(&'a Object<'a>),
     Sequence(&'a Sequence<'a>),
@@ -177,8 +176,101 @@ pub struct Binary<'a> {
 }
 
 #[derive(Debug, Clone, Copy)]
+pub struct Call<'a> {
+    pub callee: Expr<'a>,
+    pub args: &'a [Arg<'a>],
+    pub optional: bool,
+}
+
+
+#[derive(Debug, Clone, Copy)]
 pub struct Cond<'a> {
     pub test: Expr<'a>,
     pub consequent: Expr<'a>,
     pub alternate: Expr<'a>,
 }
+
+#[derive(Debug, Clone, Copy)]
+pub struct Import<'a> {
+    pub source: Expr<'a>,
+    pub options: Option<Expr<'a>>
+}
+
+
+#[derive(Debug, Clone, Copy)]
+pub enum Prop<'a> {
+    Init {
+        key: PropKey<'a>,
+        value: Expr<'a>,
+    },
+    /// `{ a }`, kept apart from `Init` because `{ __proto__ }` does not set the prototype.
+    Shorthand(Ident),
+    Method {
+        key: PropKey<'a>,
+        func: FuncId,
+        kind: MethodKind,
+    },
+    Spread(Expr<'a>),
+}
+
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnaryOp {
+    Minus,
+    Plus,
+    Not,
+    BitNot,
+    TypeOf,
+    Void,
+    Delete,
+}
+
+
+#[derive(Debug, Clone, Copy)]
+pub struct Unary<'a> {
+    pub op: UnaryOp,
+    pub arg: Expr<'a>,
+}
+
+
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UpdateOp {
+    Increment,
+    Decrement,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Update<'a> {
+    pub op: UpdateOp,
+    pub prefix: bool,
+    pub target: Pat<'a>,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Yield<'a> {
+    pub arg: Option<Expr<'a>>,
+    pub delegate: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct PrivateIn<'a> {
+    pub name: Ident,
+    pub right: Expr<'a>,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Member<'a> {
+    pub object: Expr<'a>,
+    pub prop: MemberProp<'a>,
+    pub optional: bool,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum MemberProp<'a> {
+    Name(Atom),
+    Private(Ident),
+    Computed(Expr<'a>),
+}
+
+
