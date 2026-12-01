@@ -25,7 +25,7 @@ pub enum Expr<'a> {
     Call(&'a Call<'a>),
     Chain(&'a Self),
     Class(&'a Class<'a>),
-    Conditional(&'a Conditional<'a>),
+    Conditional(&'a Cond<'a>),
     Function(FuncId),
     Import(&'a Import<'a>),
     Logical(&'a Logical<'a>),
@@ -176,3 +176,9 @@ pub struct Binary<'a> {
     pub right: Expr<'a>,
 }
 
+#[derive(Debug, Clone, Copy)]
+pub struct Cond<'a> {
+    pub test: Expr<'a>,
+    pub consequent: Expr<'a>,
+    pub alternate: Expr<'a>,
+}
