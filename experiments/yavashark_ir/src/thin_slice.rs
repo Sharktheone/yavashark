@@ -1,13 +1,36 @@
 use std::fmt::Debug;
+use std::marker::PhantomData;
 use std::ops::Deref;
+use std::slice;
 
 pub struct ThinSlice<'a, T> {
-    pub data: &'a &'a [T], //TODO: this should be an actual thin slice not just a pointer to a slice!
+    len: u32,
+    ptr: *const T,
+    _phantom: PhantomData<&'a [T]>
+}
+
+impl<'a, T> ThinSlice<'a, T> {
+    pub(crate) fn new(s: &'a [T]) -> Self {
+        let len = s.len();
+        let ptr = s.as_ptr();
+
+        #[cfg(debug_assertions)]
+        {
+            assert!(len <= u32::MAX as usize, "ThinSlice length too long!");
+        }
+
+        Self {
+            len: len as u32,
+            ptr,
+            _phantom: PhantomData,
+        }
+    }
+
 }
 
 impl<T: Debug> Debug for ThinSlice<'_, T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        self.data.fmt(f)
+        self.deref().fmt(f)
     }
 }
 
@@ -23,6 +46,8 @@ impl<T> Deref for ThinSlice<'_, T> {
     type Target = [T];
 
     fn deref(&self) -> &Self::Target {
-        self.data
+        unsafe {
+            slice::from_raw_parts(self.ptr, self.len as usize)
+        }
     }
 }
