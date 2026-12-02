@@ -30,7 +30,7 @@ pub enum Expr<'a> {
     Import(&'a Import<'a>),
     New(&'a Call<'a>),
     Object(ThinSlice<'a, Prop<'a>>),
-    Sequence(&'a ThinSlice<'a, Self>),
+    Sequence(ThinSlice<'a, Self>),
     This,
     Unary(&'a Unary<'a>),
     Update(&'a Update<'a>),
