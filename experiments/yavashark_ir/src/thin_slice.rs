@@ -3,6 +3,7 @@ use std::marker::PhantomData;
 use std::ops::Deref;
 use std::slice;
 
+#[repr(C, packed(4))]
 pub struct ThinSlice<'a, T> {
     len: u32,
     ptr: *const T,
@@ -16,7 +17,7 @@ impl<'a, T> ThinSlice<'a, T> {
 
         #[cfg(debug_assertions)]
         {
-            assert!(len <= u32::MAX as usize, "ThinSlice length too long!");
+            assert!(u32::try_from(len).is_ok(), "ThinSlice length too long!");
         }
 
         Self {
