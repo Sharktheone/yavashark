@@ -1,5 +1,3 @@
-use yavashark_string::YSString;
-
 mod atom;
 mod expr;
 mod span;
@@ -19,14 +17,22 @@ pub struct Program<'a> {
     pub scope_count: u32,
 }
 
-pub struct Function<'alloc> {
-    name: YSString,
-    parameters: &'alloc [YSString],
-    body: Stmt<'alloc>,
 pub enum ProgramKind {
     Script,
     Program
 }
+
+pub struct Function<'a> {
+    pub name: Ident,
+    pub kind: FuncKind,
+    pub is_async: bool,
+    pub is_generator: bool,
+    pub strict: bool,
+    pub params: &'a [Pat<'a>],
+    pub rest: Option<Pat<'a>>,
+    pub body: Body<'a>,
+    pub scope: ScopeId,
+    pub span: Span,
 }
 
 pub struct YavasharkBlock<'alloc> {
