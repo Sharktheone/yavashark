@@ -20,7 +20,7 @@ pub struct Program<'a> {
 
 pub enum ProgramKind {
     Script,
-    Program
+    Program,
 }
 
 pub struct Function<'a> {

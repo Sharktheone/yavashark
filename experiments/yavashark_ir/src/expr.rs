@@ -1,6 +1,6 @@
-use crate::{Class, FuncId, Ident, MethodKind, Pat, PropKey};
 use crate::atom::Atom;
 use crate::thin_slice::ThinSlice;
+use crate::{Class, FuncId, Ident, MethodKind, Pat, PropKey};
 
 #[derive(Debug, Clone, Copy)]
 pub enum Expr<'a> {
@@ -44,7 +44,6 @@ const _: () = {
     assert!(size_of::<Expr<'static>>() == size_of::<Option<Expr<'static>>>());
 };
 
-
 #[derive(Debug, Clone, Copy)]
 pub struct Regex {
     pub pattern: Atom,
@@ -64,7 +63,6 @@ pub struct TaggedTemplate<'a> {
     pub exprs: &'a [Expr<'a>],
 }
 
-
 #[derive(Debug, Clone, Copy)]
 pub struct Quasi {
     pub cooked: Option<Atom>,
@@ -72,14 +70,17 @@ pub struct Quasi {
 }
 
 #[derive(Debug, Clone, Copy)]
-pub struct Arg <'a> {
+pub struct Arg<'a> {
     pub expr: Expr<'a>,
     pub spread: bool,
 }
 
 const _: () = {
     assert!(size_of::<Arg<'static>>() == 24, "Arg must be 16 bytes");
-    assert!(size_of::<Arg<'static>>() == size_of::<Option<Arg<'static>>>(), "Arg must be the same size as Expr");
+    assert!(
+        size_of::<Arg<'static>>() == size_of::<Option<Arg<'static>>>(),
+        "Arg must be the same size as Expr"
+    );
 };
 
 #[derive(Debug, Clone, Copy)]
@@ -193,7 +194,6 @@ pub struct Call<'a> {
     pub optional: bool,
 }
 
-
 #[derive(Debug, Clone, Copy)]
 pub struct Cond<'a> {
     pub test: Expr<'a>,
@@ -204,9 +204,8 @@ pub struct Cond<'a> {
 #[derive(Debug, Clone, Copy)]
 pub struct Import<'a> {
     pub source: Expr<'a>,
-    pub options: Option<Expr<'a>>
+    pub options: Option<Expr<'a>>,
 }
-
 
 #[derive(Debug, Clone, Copy)]
 pub enum Prop<'a> {
@@ -224,7 +223,6 @@ pub enum Prop<'a> {
     Spread(Expr<'a>),
 }
 
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UnaryOp {
     Minus,
@@ -236,14 +234,11 @@ pub enum UnaryOp {
     Delete,
 }
 
-
 #[derive(Debug, Clone, Copy)]
 pub struct Unary<'a> {
     pub op: UnaryOp,
     pub arg: Expr<'a>,
 }
-
-
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UpdateOp {
@@ -283,5 +278,3 @@ pub enum MemberProp<'a> {
     Private(Ident),
     Computed(Expr<'a>),
 }
-
-

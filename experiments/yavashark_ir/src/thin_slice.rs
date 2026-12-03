@@ -7,7 +7,7 @@ use std::slice;
 pub struct ThinSlice<'a, T> {
     len: u32,
     ptr: *const T,
-    _phantom: PhantomData<&'a [T]>
+    _phantom: PhantomData<&'a [T]>,
 }
 
 impl<'a, T> ThinSlice<'a, T> {
@@ -26,7 +26,6 @@ impl<'a, T> ThinSlice<'a, T> {
             _phantom: PhantomData,
         }
     }
-
 }
 
 impl<T: Debug> Debug for ThinSlice<'_, T> {
@@ -47,8 +46,6 @@ impl<T> Deref for ThinSlice<'_, T> {
     type Target = [T];
 
     fn deref(&self) -> &Self::Target {
-        unsafe {
-            slice::from_raw_parts(self.ptr, self.len as usize)
-        }
+        unsafe { slice::from_raw_parts(self.ptr, self.len as usize) }
     }
 }
