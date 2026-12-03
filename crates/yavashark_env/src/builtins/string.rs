@@ -39,6 +39,7 @@ impl ProtoDefault for StringObj {
     }
 }
 
+
 #[derive(Debug)]
 pub struct MutableStringObj {
     pub object: MutObject,

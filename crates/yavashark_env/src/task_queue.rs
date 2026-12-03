@@ -133,7 +133,7 @@ impl TaskQueueRunner {
         while !realm.queue.queue.is_empty() {
             Self::flush_microtasks(realm);
 
-            let mut queue = realm.queue.queue.drain(..).collect::<Vec<_>>();
+            let mut queue = mem::take(&mut realm.queue.queue);
 
             ran_tasks |= !queue.is_empty();
 
