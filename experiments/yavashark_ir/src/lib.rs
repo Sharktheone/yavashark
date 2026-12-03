@@ -11,17 +11,22 @@ pub use expr::*;
 pub use span::*;
 pub use statement::*;
 
-/// This IR will be used for many optimizations in the YS interpreter and compiler.
-pub struct YavasharkIr<'alloc> {
-    functions: &'alloc [Function<'alloc>],
+pub struct Program<'a> {
+    pub kind: ProgramKind,
+    pub functions: &'a [&'a Function<'a>],
 
-    root: Stmt<'alloc>,
+    pub root: FuncId,
+    pub scope_count: u32,
 }
 
 pub struct Function<'alloc> {
     name: YSString,
     parameters: &'alloc [YSString],
     body: Stmt<'alloc>,
+pub enum ProgramKind {
+    Script,
+    Program
+}
 }
 
 pub struct YavasharkBlock<'alloc> {
