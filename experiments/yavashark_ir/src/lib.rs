@@ -35,12 +35,23 @@ pub struct Function<'a> {
     pub span: Span,
 }
 
-pub struct YavasharkBlock<'alloc> {
-    statements: &'alloc [Stmt<'alloc>],
+pub enum FuncKind {
+    Script,
+    Module,
+    Normal,
+    Arrow,
+    Method,
+    Getter,
+    Setter,
+    Constructor,
+    DerivedConstructor,
+    FieldInit,
+    StaticBlock,
 }
 
-trait IRTranslator {
-    fn translate(&self, input: &str) -> YavasharkIr;
+pub enum Body<'a> {
+    Stmts(&'a [Stmt<'a>]),
+    Expr(Expr<'a>),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
