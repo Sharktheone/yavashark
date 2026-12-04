@@ -45,6 +45,7 @@ impl Atom {
         Self::inline_units(s.bytes().map(u16::from), s.len())
     }
 
+    #[must_use]
     pub fn inline_bytes(bytes: &[u8]) -> Option<Self> {
         let len = bytes.len();
 
@@ -70,6 +71,7 @@ impl Atom {
         Some(Self { len: l, data })
     }
 
+    #[must_use]
     pub fn inline_bigint(value: u64) -> Option<Self> {
         let bytes = value.to_le_bytes();
         let len = bytes.iter().rposition(|&b| b != 0).map_or(0, |pos| pos + 1);
@@ -77,6 +79,7 @@ impl Atom {
         Self::inline_bytes(&bytes[..len])
     }
 
+    #[must_use]
     fn inline_units(units: impl Iterator<Item = u16>, len: usize) -> Option<Self> {
         let l = Len::new(len)?;
 
@@ -94,6 +97,7 @@ impl Atom {
         Some(Self { len: l, data })
     }
 
+    #[must_use]
     const fn interned(index: u32) -> Self {
         let [a, b, c, d] = index.to_le_bytes();
 
@@ -111,6 +115,7 @@ impl Atom {
     }
 
     fn index(self) -> Option<usize> {
+    #[must_use]
         if self.len != Len::Interned {
             return None;
         }
