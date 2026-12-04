@@ -3,6 +3,7 @@ mod expr;
 mod span;
 mod statement;
 mod thin_slice;
+mod builder;
 
 pub use atom::*;
 pub use expr::*;
