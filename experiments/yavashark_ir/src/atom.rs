@@ -50,10 +50,22 @@ impl Atom {
 
         let l = Len::new(len)?;
 
+        //perf: two overlapping loads instead of a copy of variable length, the overlap holds equal bytes
+        let word = if len >= 4 {
+            r4(bytes, 0) | (r4(bytes, len - 4) << ((len - 4) * 8))
+        } else if len > 0 {
+            u64::from(bytes[0])
+                | (u64::from(bytes[len >> 1]) << ((len >> 1) * 8))
+                | (u64::from(bytes[len - 1]) << ((len - 1) * 8))
+        } else {
+            0
+        };
+
+
+
         let mut data = [0; INLINE_CAPACITY];
 
-        //TODO(perf): this can be optimized by two overlapping 32bit loads plus a slow path instead of the heavy variable width load here!
-        data[..len].copy_from_slice(bytes);
+        data.copy_from_slice(&word.to_le_bytes()[..len]);
 
         Some(Self { len: l, data })
     }
@@ -116,4 +128,24 @@ impl Debug for Atom {
             None => write!(f, "#{}", self.index().unwrap_or_default()),
         }
     }
+}
+
+#[allow(clippy::inline_always)]
+#[inline(always)]
+fn r8(b: &[u8], i: usize) -> u64 {
+    let mut word = [0; 8];
+
+    word.copy_from_slice(&b[i..i + 8]);
+
+    u64::from_le_bytes(word)
+}
+
+#[allow(clippy::inline_always)]
+#[inline(always)]
+fn r4(b: &[u8], i: usize) -> u64 {
+    let mut word = [0; 4];
+
+    word.copy_from_slice(&b[i..i + 4]);
+    
+    u64::from(u32::from_le_bytes(word))
 }
