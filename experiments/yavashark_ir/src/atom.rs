@@ -114,15 +114,15 @@ impl Atom {
         std::str::from_utf8(bytes).ok()
     }
 
-    fn index(self) -> Option<usize> {
     #[must_use]
+    fn index(self) -> Option<u32> {
         if self.len != Len::Interned {
             return None;
         }
 
         let [a, b, c, d, ..] = self.data;
 
-        Some(u32::from_le_bytes([a, b, c, d]) as usize)
+        Some(u32::from_le_bytes([a, b, c, d]))
     }
 }
 
