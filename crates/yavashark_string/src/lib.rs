@@ -97,7 +97,6 @@ enum InnerString {
     OwnedUtf8(SmallString),
     /// Reference-counted UTF-8 string
     RcUtf8(Rc<str>),
-    // RcUtf8(RcAsciiString),
     // UTF-16 variants (non-ASCII or lone surrogates)
     /// Inline UTF-16 string (up to 11 code units)
     InlineUtf16(InlineUtf16String),
@@ -105,7 +104,6 @@ enum InnerString {
     OwnedUtf16(ThinVec<u16>),
     /// Reference-counted UTF-16 string
     RcUtf16(Rc<[u16]>),
-    // RcUtf16(RcWtf16String),
 
     // Lazy concatenation
     /// Rope string for lazy concatenation
