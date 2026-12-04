@@ -151,6 +151,6 @@ fn r4(b: &[u8], i: usize) -> u64 {
     let mut word = [0; 4];
 
     word.copy_from_slice(&b[i..i + 4]);
-    
+
     u64::from(u32::from_le_bytes(word))
 }
