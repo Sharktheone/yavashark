@@ -3,6 +3,7 @@ use std::fmt::{Debug, Formatter};
 const INLINE_CAPACITY: usize = 7;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[repr(C, align(4))]
 pub struct Atom {
     len: Len,
     data: [u8; INLINE_CAPACITY],
