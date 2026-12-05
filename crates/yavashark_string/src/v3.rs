@@ -40,6 +40,15 @@ enum Type {
     External,
 }
 
+enum Ref {
+    Ascii(NonNull<AsciiString>),
+    Wtf16(NonNull<Wtf16String>),
+    Slice(NonNull<SliceString>),
+    Rope(NonNull<RopeString>),
+    RopeSlice(NonNull<RopeSliceString>),
+    External(NonNull<ExternalString>),
+}
+
 #[repr(C)]
 #[derive(Debug)]
 struct AsciiString {
