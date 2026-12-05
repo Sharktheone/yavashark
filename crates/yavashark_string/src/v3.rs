@@ -278,7 +278,7 @@ struct RopeSliceString {
 }
 
 #[repr(C)]
-#[derive(Debug, Clone)]
+#[derive(Debug)]
 struct ExternalString {
     header: StringHeader,
     len: u32,
