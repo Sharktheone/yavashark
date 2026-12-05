@@ -17,11 +17,28 @@ use std::ops::Deref;
 use std::ptr::NonNull;
 use std::{alloc, slice};
 
-type Gc<T> = *mut T;
+type Gc<T> = NonNull<T>;
 
 pub struct YSString {
     data: Gc<StringHeader>,
     phantom: PhantomData<StringHeader>,
+}
+
+impl YSString {
+    //TODO: this should not be usnafe and Ref needs to have a lifetime ig
+    const unsafe fn get_ref(&self) -> Ref {
+        unsafe {
+            match self.data.as_ref().ty {
+                Type::Ascii => Ref::Ascii(self.data.cast()),
+                Type::Wtf16 => Ref::Wtf16(self.data.cast()),
+                Type::Slice => Ref::Slice(self.data.cast()),
+                Type::Rope => Ref::Rope(self.data.cast()),
+                Type::RopeSlice => Ref::RopeSlice(self.data.cast()),
+                Type::External => Ref::External(self.data.cast()),
+            }
+        }
+    }
+
 }
 
 #[repr(C)]
