@@ -178,11 +178,11 @@ impl Compiler {
                         let idx = self.instructions.len();
                         self.instructions.push(Instruction::jmp(0));
 
-                        let mut name_restore = None;
-                        if Self::expr_should_be_named(value) {
-                            name_restore =
-                                self.current_fn_name.replace(prop.key.id.sym.to_string());
-                        }
+                        let name_restore = if Self::expr_should_be_named(value) {
+                            self.current_fn_name.replace(prop.key.id.sym.to_string())
+                        } else {
+                            None
+                        };
 
                         self.compile_expr_data_certain(value, Acc);
                         self.current_fn_name = name_restore;
