@@ -20,7 +20,7 @@ use std::{alloc, slice};
 type Gc<T> = *mut T;
 
 pub struct YSString {
-    data: NonNull<StringHeader>,
+    data: Gc<StringHeader>,
     phantom: PhantomData<StringHeader>,
 }
 
