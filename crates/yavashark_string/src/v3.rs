@@ -19,6 +19,35 @@ use std::{alloc, slice};
 
 type Gc<T> = NonNull<T>;
 
+struct Refed<'a, T> {
+    ptr: NonNull<T>,
+    phantom: PhantomData<&'a T>,
+}
+
+impl<T> From<NonNull<T>> for Refed<'_, T> {
+    fn from(ptr: NonNull<T>) -> Self {
+        Refed {
+            ptr,
+            phantom: PhantomData,
+        }
+    }
+}
+
+impl<'a, T> Refed<'a, T> {
+    const fn new(ptr: NonNull<T>) -> Self {
+        Refed {
+            ptr,
+            phantom: PhantomData,
+        }
+    }
+    const fn cast<U>(self) -> Refed<'a, U> {
+        Refed {
+            ptr: self.ptr.cast(),
+            phantom: PhantomData,
+        }
+    }
+}
+
 pub struct YSString {
     data: Gc<StringHeader>,
     phantom: PhantomData<StringHeader>,
@@ -26,15 +55,17 @@ pub struct YSString {
 
 impl YSString {
     //TODO: this should not be usnafe and Ref needs to have a lifetime ig
-    const unsafe fn get_ref(&self) -> Ref {
+    const unsafe fn get_ref(&'_ self) -> InnerRef<'_> {
         unsafe {
+            let ptr = Refed::new(self.data);
+
             match self.data.as_ref().ty {
-                Type::Ascii => Ref::Ascii(self.data.cast()),
-                Type::Wtf16 => Ref::Wtf16(self.data.cast()),
-                Type::Slice => Ref::Slice(self.data.cast()),
-                Type::Rope => Ref::Rope(self.data.cast()),
-                Type::RopeSlice => Ref::RopeSlice(self.data.cast()),
-                Type::External => Ref::External(self.data.cast()),
+                Type::Ascii => InnerRef::Ascii(ptr.cast()),
+                Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
+                Type::Slice => InnerRef::Slice(ptr.cast()),
+                Type::Rope => InnerRef::Rope(ptr.cast()),
+                Type::RopeSlice => InnerRef::RopeSlice(ptr.cast()),
+                Type::External => InnerRef::External(ptr.cast()),
             }
         }
     }
@@ -57,13 +88,13 @@ enum Type {
     External,
 }
 
-enum Ref {
-    Ascii(NonNull<AsciiString>),
-    Wtf16(NonNull<Wtf16String>),
-    Slice(NonNull<SliceString>),
-    Rope(NonNull<RopeString>),
-    RopeSlice(NonNull<RopeSliceString>),
-    External(NonNull<ExternalString>),
+enum InnerRef<'a> {
+    Ascii(Refed<'a, AsciiString>),
+    Wtf16(Refed<'a, Wtf16String>),
+    Slice(Refed<'a, SliceString>),
+    Rope(Refed<'a, RopeString>),
+    RopeSlice(Refed<'a, RopeSliceString>),
+    External(Refed<'a, ExternalString>),
 }
 
 #[repr(C)]
