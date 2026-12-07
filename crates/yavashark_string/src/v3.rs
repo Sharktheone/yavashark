@@ -312,7 +312,7 @@ struct SliceString {
 }
 
 #[repr(C)]
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 struct RopeString {
     header: StringHeader,
     left: Gc<YSString>,
@@ -327,7 +327,7 @@ struct RopeSliceElem {
 }
 
 #[repr(C)]
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 struct RopeSliceString {
     header: StringHeader,
     left: RopeSliceElem,
