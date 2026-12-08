@@ -1,0 +1,20 @@
+use crate::v3::StringHeader;
+
+#[repr(C)]
+#[derive(Debug)]
+pub struct ExternalString {
+    header: StringHeader,
+    len: u32,
+    data: *const u8,
+    drop: Option<unsafe extern "C" fn(*const u8, u32)>,
+}
+
+impl Drop for ExternalString {
+    fn drop(&mut self) {
+        if let Some(drop) = self.drop {
+            unsafe {
+                drop(self.data, self.len);
+            }
+        }
+    }
+}
