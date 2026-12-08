@@ -38,8 +38,7 @@ pub struct YSString {
 }
 
 impl YSString {
-    //TODO: this should not be usnafe and Ref needs to have a lifetime ig
-    const unsafe fn get_ref(&'_ self) -> InnerRef<'_> {
+    const fn get_ref(&'_ self) -> InnerRef<'_> {
         unsafe {
             let ptr = Refed::new(self.data);
 
