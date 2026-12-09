@@ -594,17 +594,17 @@ impl Array {
     }
 
     #[must_use]
-    pub fn len(&self) -> usize {
+    pub const fn len(&self) -> usize {
         self.length.get()
     }
 
     #[must_use]
-    pub fn is_empty(&self) -> bool {
+    pub const fn is_empty(&self) -> bool {
         self.length.get() == 0
     }
 
     #[must_use]
-    pub fn is_length_writable(&self) -> bool {
+    pub const fn is_length_writable(&self) -> bool {
         self.length_writable.get()
     }
 
