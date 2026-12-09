@@ -62,8 +62,6 @@ impl Atom {
             0
         };
 
-
-
         let mut data = [0; INLINE_CAPACITY];
 
         data.copy_from_slice(&word.to_le_bytes()[..len]);

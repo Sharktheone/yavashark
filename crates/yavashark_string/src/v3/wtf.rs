@@ -1,8 +1,8 @@
-use std::{alloc, slice};
+use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
-use crate::v3::{StringHeader, Type};
+use std::{alloc, slice};
 
 #[repr(C)]
 #[derive(Debug)]

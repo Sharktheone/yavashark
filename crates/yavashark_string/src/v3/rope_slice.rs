@@ -15,4 +15,3 @@ pub struct RopeSliceString {
     left: RopeSliceElem,
     right: RopeSliceElem,
 }
-

@@ -31,4 +31,3 @@ impl<'a, T> Refed<'a, T> {
         }
     }
 }
-

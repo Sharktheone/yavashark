@@ -1,5 +1,5 @@
-use crate::v3::{StringHeader, YSString};
 use crate::v3::gc::Gc;
+use crate::v3::{StringHeader, YSString};
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]

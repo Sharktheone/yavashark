@@ -10,20 +10,14 @@
 
 // There should also be an optimization which the interpreter can do when it sees that a string is being mutated while not being shared.
 
-mod gc;
 mod ascii;
-mod wtf;
-mod slice;
+mod external;
+mod gc;
 mod rope;
 mod rope_slice;
-mod external;
+mod slice;
+mod wtf;
 
-use std::alloc::Layout;
-use std::marker::PhantomData;
-use std::mem::ManuallyDrop;
-use std::ops::Deref;
-use std::ptr::NonNull;
-use std::alloc;
 use crate::v3::ascii::AsciiString;
 use crate::v3::external::ExternalString;
 use crate::v3::gc::{Gc, Refed};
@@ -31,6 +25,12 @@ use crate::v3::rope::RopeString;
 use crate::v3::rope_slice::RopeSliceString;
 use crate::v3::slice::SliceString;
 use crate::v3::wtf::Wtf16String;
+use std::alloc;
+use std::alloc::Layout;
+use std::marker::PhantomData;
+use std::mem::ManuallyDrop;
+use std::ops::Deref;
+use std::ptr::NonNull;
 
 pub struct YSString {
     data: Gc<StringHeader>,
@@ -78,6 +78,3 @@ enum InnerRef<'a> {
     RopeSlice(Refed<'a, RopeSliceString>),
     External(Refed<'a, ExternalString>),
 }
-
-
-
