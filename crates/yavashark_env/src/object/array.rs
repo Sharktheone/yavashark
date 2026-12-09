@@ -599,6 +599,11 @@ impl Array {
     }
 
     #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.length.get() == 0
+    }
+
+    #[must_use]
     pub fn is_length_writable(&self) -> bool {
         self.length_writable.get()
     }
