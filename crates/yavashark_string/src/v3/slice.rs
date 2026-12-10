@@ -7,5 +7,5 @@ pub struct SliceString {
     header: StringHeader,
     start: u32,
     len: u32,
-    ptr: Gc<YSString>,
+    ptr: Gc<StringHeader>,
 }
