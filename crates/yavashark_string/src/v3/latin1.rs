@@ -4,6 +4,7 @@ use std::marker::PhantomData;
 use std::ops::Deref;
 use std::ptr::NonNull;
 use std::{alloc, slice};
+use crate::v3::gc::Gc;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -26,7 +27,7 @@ impl Latin1String {
             .pad_to_align()
     }
 
-    fn with_capacity(cap: u32) -> Option<NonNull<Self>> {
+    pub fn with_capacity(cap: u32) -> Option<Gc<Self>> {
         let layout = Self::layout(cap);
 
         let ptr = unsafe {
@@ -45,10 +46,10 @@ impl Latin1String {
             });
         }
 
-        Some(ptr)
+        Some(ptr.into())
     }
 
-    fn new_with_extra(str: &str, extra: u32) -> Option<NonNull<Self>> {
+    pub fn new_with_extra(str: &[u8], extra: u32) -> Option<Gc<Self>> {
         let cap = str
             .len()
             .saturating_add(extra as usize)
@@ -57,13 +58,13 @@ impl Latin1String {
         let slf = Self::with_capacity(cap)?;
 
         unsafe {
-            Self::write(slf, str);
+            Self::write(slf.as_ptr(), str);
         }
 
         Some(slf)
     }
 
-    fn new(str: &str) -> Option<NonNull<Self>> {
+    pub fn new(str: &[u8]) -> Option<Gc<Self>> {
         Self::new_with_extra(str, 0)
     }
 
@@ -83,13 +84,13 @@ impl Latin1String {
         }
     }
 
-    unsafe fn write(slf: NonNull<Self>, str: &str) {
+    unsafe fn write(slf: NonNull<Self>, str: &[u8]) {
         unsafe {
             let offset = (*slf.as_ptr()).len as usize;
 
             let data = Self::get_data_ptr(slf);
 
-            data[offset..offset + str.len()].copy_from_slice(str.as_bytes());
+            data[offset..offset + str.len()].copy_from_slice(str);
         }
     }
 
