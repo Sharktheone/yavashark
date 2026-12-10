@@ -1,5 +1,6 @@
+use std::ops::Range;
 use crate::v3::gc::Gc;
-use crate::v3::{StringHeader, YSString};
+use crate::v3::{StringHeader, Type, YSString};
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -8,4 +9,18 @@ pub struct SliceString {
     start: u32,
     len: u32,
     ptr: Gc<StringHeader>,
+}
+
+impl SliceString {
+    fn new(str: YSString, range: Range<u32>) -> Gc<Self> {
+        Gc::new(Self {
+            header: StringHeader {
+                ty: Type::Slice,
+            },
+            start: range.start,
+            len: range.end - range.start,
+            ptr: str.data,
+        })
+
+    }
 }
