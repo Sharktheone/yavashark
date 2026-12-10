@@ -5,7 +5,7 @@ use crate::v3::{StringHeader, YSString};
 struct RopeSliceElem {
     start: u32,
     len: u32,
-    ptr: Gc<YSString>,
+    ptr: Gc<StringHeader>,
 }
 
 #[repr(C)]
