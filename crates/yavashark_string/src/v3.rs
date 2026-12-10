@@ -10,7 +10,7 @@
 
 // There should also be an optimization which the interpreter can do when it sees that a string is being mutated while not being shared.
 
-mod ascii;
+mod latin1;
 mod external;
 mod gc;
 mod rope;
@@ -18,7 +18,7 @@ mod rope_slice;
 mod slice;
 mod wtf;
 
-use crate::v3::ascii::AsciiString;
+use crate::v3::latin1::Latin1String;
 use crate::v3::external::ExternalString;
 use crate::v3::gc::{Gc, Refed};
 use crate::v3::rope::RopeString;
@@ -43,7 +43,7 @@ impl YSString {
             let ptr = Refed::new(self.data);
 
             match self.data.as_ref().ty {
-                Type::Ascii => InnerRef::Ascii(ptr.cast()),
+                Type::Latin1 => InnerRef::Ascii(ptr.cast()),
                 Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
                 Type::Slice => InnerRef::Slice(ptr.cast()),
                 Type::Rope => InnerRef::Rope(ptr.cast()),
@@ -62,7 +62,7 @@ pub struct StringHeader {
 
 #[derive(Debug, Copy, Clone)]
 enum Type {
-    Ascii,
+    Latin1,
     Wtf16,
     Slice,
     Rope,
@@ -71,7 +71,7 @@ enum Type {
 }
 
 enum InnerRef<'a> {
-    Ascii(Refed<'a, AsciiString>),
+    Ascii(Refed<'a, Latin1String>),
     Wtf16(Refed<'a, Wtf16String>),
     Slice(Refed<'a, SliceString>),
     Rope(Refed<'a, RopeString>),

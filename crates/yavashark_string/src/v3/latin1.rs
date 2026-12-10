@@ -7,14 +7,14 @@ use std::{alloc, slice};
 
 #[repr(C)]
 #[derive(Debug)]
-pub struct AsciiString {
+pub struct Latin1String {
     header: StringHeader,
     cap: u32,
     len: u32,
     phantom: PhantomData<[u8]>,
 }
 
-impl AsciiString {
+impl Latin1String {
     fn layout(cap: u32) -> Layout {
         let layout = Layout::new::<Self>();
 
@@ -38,7 +38,7 @@ impl AsciiString {
 
         unsafe {
             ptr.write(Self {
-                header: StringHeader { ty: Type::Ascii },
+                header: StringHeader { ty: Type::Latin1 },
                 cap,
                 len: 0,
                 phantom: PhantomData,
@@ -102,13 +102,11 @@ impl AsciiString {
     }
 }
 
-impl Deref for AsciiString {
-    type Target = str;
+impl Deref for Latin1String {
+    type Target = [u8];
     fn deref(&self) -> &Self::Target {
         unsafe {
-            let slice = Self::get_data_ptr_ref(NonNull::from_ref(self));
-
-            str::from_utf8_unchecked(slice)
+            Self::get_data_ptr_ref(NonNull::from_ref(self))
         }
     }
 }
