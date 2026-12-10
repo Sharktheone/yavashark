@@ -5,6 +5,6 @@ use crate::v3::{StringHeader, YSString};
 #[derive(Debug, Copy, Clone)]
 pub struct RopeString {
     header: StringHeader,
-    left: Gc<YSString>,
-    right: Gc<YSString>,
+    left: Gc<StringHeader>,
+    right: Gc<StringHeader>,
 }
