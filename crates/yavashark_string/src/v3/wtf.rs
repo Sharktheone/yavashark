@@ -3,6 +3,7 @@ use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 use std::{alloc, slice};
+use crate::v3::gc::Gc;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -25,7 +26,7 @@ impl Wtf16String {
             .pad_to_align()
     }
 
-    fn with_capacity(cap: u32) -> Option<NonNull<Self>> {
+    pub fn with_capacity(cap: u32) -> Option<Gc<Self>> {
         let layout = Self::layout(cap);
 
         let ptr = unsafe {
@@ -44,10 +45,10 @@ impl Wtf16String {
             });
         }
 
-        Some(ptr)
+        Some(ptr.into())
     }
 
-    fn new_with_extra(str: &[u16], extra: u32) -> Option<NonNull<Self>> {
+    pub fn new_with_extra(str: &[u16], extra: u32) -> Option<Gc<Self>> {
         let cap = str
             .len()
             .saturating_add(extra as usize)
@@ -56,13 +57,13 @@ impl Wtf16String {
         let slf = Self::with_capacity(cap)?;
 
         unsafe {
-            Self::write(slf, str);
+            Self::write(slf.as_ptr(), str);
         }
 
         Some(slf)
     }
 
-    fn new(str: &[u16]) -> Option<NonNull<Self>> {
+    pub fn new(str: &[u16]) -> Option<Gc<Self>> {
         Self::new_with_extra(str, 0)
     }
 
