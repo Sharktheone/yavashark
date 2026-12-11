@@ -23,4 +23,12 @@ impl SliceString {
         })
 
     }
+    
+    pub const fn len(&self) -> u32 {
+        self.len
+    }
+    
+    pub const fn is_empty(&self) -> bool {
+        self.len == 0
+    }
 }
