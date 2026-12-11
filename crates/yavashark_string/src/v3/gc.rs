@@ -83,4 +83,8 @@ impl<'a, T> Refed<'a, T> {
             phantom: PhantomData,
         }
     }
+
+    pub const unsafe fn as_ref(&'a self) -> &'a T {
+        unsafe { self.ptr.as_ptr().as_ref() }
+    }
 }
