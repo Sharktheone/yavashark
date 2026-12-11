@@ -9,6 +9,12 @@ pub struct ExternalString {
     drop: Option<unsafe extern "C" fn(*const u8, u32)>,
 }
 
+impl ExternalString {
+    pub const fn len(&self) -> u32 {
+        self.len
+    }
+}
+
 impl Drop for ExternalString {
     fn drop(&mut self) {
         if let Some(drop) = self.drop {
