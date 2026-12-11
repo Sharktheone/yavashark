@@ -16,6 +16,21 @@ impl SliceString {
         if str.len() > range.end {
             return None;
         }
+        
+        if let Some(slice) = str.as_slice_str() {
+            let new_start = slice.start + range.start;
+            let new_len = range.end - range.start;
+            
+            return Some(Gc::new(Self {
+                header: StringHeader {
+                    ty: Type::Slice,
+                },
+                start: new_start,
+                len: new_len,
+                ptr: slice.ptr,
+            }));
+        }
+        
         Some(Gc::new(Self {
             header: StringHeader {
                 ty: Type::Slice,
