@@ -16,15 +16,8 @@ pub struct Latin1String {
 }
 
 impl Latin1String {
-    fn layout(cap: u32) -> Layout {
-        let layout = Layout::new::<Self>();
-
-        #[allow(clippy::expect_used)]
-        layout
-            .extend(Layout::array::<u8>(cap as usize).expect("cannot happen"))
-            .expect("cannot happen")
-            .0
-            .pad_to_align()
+    pub fn new(str: &[u8]) -> Option<Gc<Self>> {
+        Self::new_with_extra(str, 0)
     }
 
     pub fn with_capacity(cap: u32) -> Option<Gc<Self>> {
@@ -63,10 +56,32 @@ impl Latin1String {
 
         Some(slf)
     }
-
-    pub fn new(str: &[u8]) -> Option<Gc<Self>> {
-        Self::new_with_extra(str, 0)
+    
+    pub const fn len(&self) -> u32 {
+        self.len
     }
+    
+    pub const fn is_empty(&self) -> bool {
+        self.len == 0
+    }
+    
+    pub const fn capacity(&self) -> u32 {
+        self.cap
+    }
+}
+
+impl Latin1String {
+    fn layout(cap: u32) -> Layout {
+        let layout = Layout::new::<Self>();
+
+        #[allow(clippy::expect_used)]
+        layout
+            .extend(Layout::array::<u8>(cap as usize).expect("cannot happen"))
+            .expect("cannot happen")
+            .0
+            .pad_to_align()
+    }
+
 
     unsafe fn get_data_ptr<'a>(slf: NonNull<Self>) -> &'a mut [u8] {
         unsafe {
