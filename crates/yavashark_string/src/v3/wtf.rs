@@ -15,15 +15,8 @@ pub struct Wtf16String {
 }
 
 impl Wtf16String {
-    fn layout(cap: u32) -> Layout {
-        let layout = Layout::new::<Self>();
-
-        #[allow(clippy::expect_used)]
-        layout
-            .extend(Layout::array::<u16>(cap as usize).expect("cannot happen"))
-            .expect("cannot happen")
-            .0
-            .pad_to_align()
+    pub fn new(str: &[u16]) -> Option<Gc<Self>> {
+        Self::new_with_extra(str, 0)
     }
 
     pub fn with_capacity(cap: u32) -> Option<Gc<Self>> {
@@ -62,9 +55,31 @@ impl Wtf16String {
 
         Some(slf)
     }
+    
+    pub const fn len(&self) -> u32 {
+        self.len
+    }
+    
+    pub const fn is_empty(&self) -> bool {
+        self.len == 0
+    }
+    
+    pub const fn capacity(&self) -> u32 {
+        self.cap
+    }
 
-    pub fn new(str: &[u16]) -> Option<Gc<Self>> {
-        Self::new_with_extra(str, 0)
+}
+
+impl Wtf16String {
+    fn layout(cap: u32) -> Layout {
+        let layout = Layout::new::<Self>();
+
+        #[allow(clippy::expect_used)]
+        layout
+            .extend(Layout::array::<u16>(cap as usize).expect("cannot happen"))
+            .expect("cannot happen")
+            .0
+            .pad_to_align()
     }
 
     unsafe fn get_data_ptr<'a>(slf: NonNull<Self>) -> &'a mut [u16] {
