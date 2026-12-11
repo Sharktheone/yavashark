@@ -12,16 +12,18 @@ pub struct SliceString {
 }
 
 impl SliceString {
-    fn new(str: YSString, range: Range<u32>) -> Gc<Self> {
-        Gc::new(Self {
+    fn new(str: YSString, range: Range<u32>) -> Option<Gc<Self>> {
+        if str.len() > range.end {
+            return None;
+        }
+        Some(Gc::new(Self {
             header: StringHeader {
                 ty: Type::Slice,
             },
             start: range.start,
             len: range.end - range.start,
             ptr: str.data,
-        })
-
+        }))
     }
     
     pub const fn len(&self) -> u32 {
