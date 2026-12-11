@@ -84,7 +84,7 @@ impl<'a, T> Refed<'a, T> {
         }
     }
 
-    pub const unsafe fn as_ref(&'a self) -> &'a T {
+    pub const unsafe fn as_ref(&self) -> &'a T {
         unsafe { self.ptr.as_ptr().as_ref() }
     }
 }

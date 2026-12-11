@@ -32,17 +32,80 @@ use std::mem::ManuallyDrop;
 use std::ops::Deref;
 use std::ptr::NonNull;
 
+#[derive(Copy, Clone)]
 pub struct YSString {
     data: Gc<StringHeader>,
     phantom: PhantomData<StringHeader>,
 }
 
 impl YSString {
+    #[must_use]
+    pub fn new_latin1(slice: &[u8]) -> Option<Self> {
+        let latin1 = Latin1String::new(slice)?;
+
+        Some(
+            Self::create(latin1.cast())
+        )
+    }
+
+    #[must_use]
+    pub fn new_wtf16(slice: &[u16]) -> Option<Self> {
+        let wtf16 = Wtf16String::new(slice)?;
+
+        Some(
+            Self::create(wtf16.cast())
+        )
+    }
+
+    #[must_use]
+    pub const fn len(self) -> u32 {
+        unsafe {
+            match self.get_ref() {
+                InnerRef::Ascii(ptr) => ptr.as_ref().len(),
+                InnerRef::Wtf16(ptr) => ptr.as_ref().len(),
+                InnerRef::Slice(ptr) => ptr.as_ref().len(),
+                InnerRef::Rope(ptr) => ptr.as_ref().len(),
+                InnerRef::RopeSlice(ptr) => ptr.as_ref().len(),
+                InnerRef::External(ptr) => ptr.as_ref().len(),
+            }
+        }
+    }
+
+    #[must_use]
+    pub const fn is_empty(self) -> bool {
+        self.len() == 0
+    }
+
+    #[must_use]
+    pub fn concat(a: Self, b: Self) -> Self {
+        let rope = RopeString::new(a, b);
+
+        Self::create(rope.cast())
+    }
+
+
+
+    #[must_use]
+    pub const fn header(&'_ self) -> &'_ StringHeader {
+        unsafe {
+            self.data.as_ptr().as_ref()
+        }
+    }
+}
+
+impl YSString {
+    const fn create(data: Gc<StringHeader>) -> Self {
+        Self {
+            data,
+            phantom: PhantomData
+        }
+    }
+
     const fn get_ref(&'_ self) -> InnerRef<'_> {
         unsafe {
             let ptr = Refed::new(self.data);
 
-            match self.data.as_ref().ty {
+            match self.data.as_ptr().as_ref().ty {
                 Type::Latin1 => InnerRef::Ascii(ptr.cast()),
                 Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
                 Type::Slice => InnerRef::Slice(ptr.cast()),
@@ -52,15 +115,31 @@ impl YSString {
             }
         }
     }
+
+    #[must_use]
+    const fn ty(self) -> Type {
+        self.header().ty
+    }
+
+    #[must_use]
+    const fn as_slice_str(&'_ self) -> Option<&'_ SliceString> {
+        match self.get_ref() {
+            InnerRef::Slice(ptr) => Some(unsafe { ptr.as_ref() }),
+            _ => None,
+        }
+    }
+
+
 }
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
-pub struct StringHeader {
+struct StringHeader {
     ty: Type,
 }
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+#[repr(u8)]
 enum Type {
     Latin1,
     Wtf16,
