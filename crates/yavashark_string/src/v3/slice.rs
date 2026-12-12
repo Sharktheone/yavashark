@@ -3,7 +3,7 @@ use crate::v3::gc::Gc;
 use crate::v3::{StringHeader, Type, YSString};
 
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Clone)]
 pub struct SliceString {
     header: StringHeader,
     start: u32,

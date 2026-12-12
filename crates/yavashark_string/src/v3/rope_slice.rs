@@ -10,7 +10,7 @@ struct RopeSliceElem {
 }
 
 #[repr(C)]
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Clone)]
 pub struct RopeSliceString {
     header: StringHeader,
     left: RopeSliceElem,
