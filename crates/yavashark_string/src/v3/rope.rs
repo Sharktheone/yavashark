@@ -20,19 +20,19 @@ impl RopeString {
             right: b.data,
         })
     }
-    
+
     pub const fn right(&self) -> YSString {
         YSString::create(self.right)
     }
-    
+
     pub const fn left(&self) -> YSString {
         YSString::create(self.left)
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.left().len() + self.right().len()
     }
-    
+
     pub const fn is_empty(&self) -> bool {
         self.len() == 0
     }

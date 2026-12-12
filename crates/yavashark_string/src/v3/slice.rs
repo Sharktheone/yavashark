@@ -16,11 +16,11 @@ impl SliceString {
         if str.len() > range.end {
             return None;
         }
-        
+
         if let Some(slice) = str.as_slice_str() {
             let new_start = slice.start + range.start;
             let new_len = range.end - range.start;
-            
+
             return Some(Gc::new(Self {
                 header: StringHeader {
                     ty: Type::Slice,
@@ -30,7 +30,7 @@ impl SliceString {
                 ptr: slice.ptr,
             }));
         }
-        
+
         Some(Gc::new(Self {
             header: StringHeader {
                 ty: Type::Slice,
@@ -40,11 +40,11 @@ impl SliceString {
             ptr: str.data,
         }))
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.len
     }
-    
+
     pub const fn is_empty(&self) -> bool {
         self.len == 0
     }

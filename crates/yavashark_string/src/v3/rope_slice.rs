@@ -25,11 +25,11 @@ impl RopeSliceElem {
             ptr: str.data,
         }
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.len
     }
-    
+
     pub const fn is_empty(&self) -> bool {
         self.len == 0
     }
@@ -45,11 +45,11 @@ impl RopeSliceString {
             right: RopeSliceElem::new(b, b_range),
         })
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.left.len() + self.right.len()
     }
-    
+
     pub const fn is_empty(&self) -> bool {
         self.len() == 0
     }
