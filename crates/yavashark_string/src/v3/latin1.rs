@@ -32,7 +32,7 @@ impl Latin1String {
 
         unsafe {
             ptr.write(Self {
-                header: StringHeader { ty: Type::Latin1 },
+                header: StringHeader::latin1(0)?,
                 cap,
                 len: 0,
                 phantom: PhantomData,

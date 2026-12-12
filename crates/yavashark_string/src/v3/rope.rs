@@ -13,9 +13,7 @@ pub struct RopeString {
 impl RopeString {
     pub fn new(a: YSString, b: YSString) -> Gc<RopeString> {
         Gc::new(Self {
-            header: StringHeader {
-                ty: Type::Rope,
-            },
+            header: StringHeader::rope(a.len() + b.len()).expect("TODO: We somehow need to remove tis expect ig"),
             left: a.data,
             right: b.data,
         })

@@ -22,21 +22,19 @@ impl SliceString {
             let new_len = range.end - range.start;
 
             return Some(Gc::new(Self {
-                header: StringHeader {
-                    ty: Type::Slice,
-                },
+                header: StringHeader::slice(new_len).expect("TODO: we need to remove this somehow"),
                 start: new_start,
                 len: new_len,
                 ptr: slice.ptr,
             }));
         }
+        
+        let len = range.end - range.start;
 
         Some(Gc::new(Self {
-            header: StringHeader {
-                ty: Type::Slice,
-            },
+            header: StringHeader::slice(len).expect("TODO: we need to remove this somehow"),
             start: range.start,
-            len: range.end - range.start,
+            len,
             ptr: str.data,
         }))
     }

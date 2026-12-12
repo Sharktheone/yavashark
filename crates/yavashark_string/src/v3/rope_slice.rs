@@ -37,10 +37,10 @@ impl RopeSliceElem {
 
 impl RopeSliceString {
     pub fn new(a: YSString, a_range: Range<u32>, b: YSString, b_range: Range<u32>) -> Gc<Self> {
+        let len = a_range.end - a_range.start + b_range.end - b_range.start;
+        
         Gc::new(Self {
-            header: StringHeader {
-                ty: crate::v3::Type::RopeSlice,
-            },
+            header: StringHeader::rope_slice(len).expect("TODO; we need to remove this somehow"),
             left: RopeSliceElem::new(a, a_range),
             right: RopeSliceElem::new(b, b_range),
         })

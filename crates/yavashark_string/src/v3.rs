@@ -107,7 +107,7 @@ impl YSString {
         unsafe {
             let ptr = Refed::new(self.data);
 
-            match self.data.as_ptr().as_ref().ty {
+            match self.data.as_ptr().as_ref().ty() {
                 Type::Latin1 => InnerRef::Ascii(ptr.cast()),
                 Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
                 Type::Slice => InnerRef::Slice(ptr.cast()),

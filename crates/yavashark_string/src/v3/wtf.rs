@@ -31,7 +31,7 @@ impl Wtf16String {
 
         unsafe {
             ptr.write(Self {
-                header: StringHeader { ty: Type::Wtf16 },
+                header: StringHeader::wtf16(0)?,
                 cap,
                 len: 0,
                 phantom: PhantomData,
