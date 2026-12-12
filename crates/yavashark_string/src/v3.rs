@@ -17,6 +17,7 @@ mod rope;
 mod rope_slice;
 mod slice;
 mod wtf;
+mod header;
 
 use crate::v3::latin1::Latin1String;
 use crate::v3::external::ExternalString;
@@ -31,6 +32,7 @@ use std::marker::PhantomData;
 use std::mem::ManuallyDrop;
 use std::ops::Deref;
 use std::ptr::NonNull;
+use crate::v3::header::{StringHeader, Type};
 
 #[derive(Copy, Clone)]
 pub struct YSString {
@@ -86,7 +88,7 @@ impl YSString {
 
 
     #[must_use]
-    pub const fn header(&'_ self) -> &'_ StringHeader {
+    const fn header(&'_ self) -> &'_ StringHeader {
         unsafe {
             self.data.as_ptr().as_ref()
         }
@@ -118,7 +120,7 @@ impl YSString {
 
     #[must_use]
     const fn ty(self) -> Type {
-        self.header().ty
+        self.header().ty()
     }
 
     #[must_use]
@@ -130,23 +132,6 @@ impl YSString {
     }
 
 
-}
-
-#[repr(C)]
-#[derive(Debug, Copy, Clone)]
-struct StringHeader {
-    ty: Type,
-}
-
-#[derive(Debug, Copy, Clone, PartialEq, Eq)]
-#[repr(u8)]
-enum Type {
-    Latin1,
-    Wtf16,
-    Slice,
-    Rope,
-    RopeSlice,
-    External,
 }
 
 enum InnerRef<'a> {
