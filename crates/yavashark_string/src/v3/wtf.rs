@@ -10,7 +10,6 @@ use crate::v3::gc::Gc;
 pub struct Wtf16String {
     header: StringHeader,
     cap: u32,
-    len: u32,
     phantom: PhantomData<[u16]>,
 }
 
@@ -33,7 +32,6 @@ impl Wtf16String {
             ptr.write(Self {
                 header: StringHeader::wtf16(0)?,
                 cap,
-                len: 0,
                 phantom: PhantomData,
             });
         }
@@ -57,11 +55,11 @@ impl Wtf16String {
     }
     
     pub const fn len(&self) -> u32 {
-        self.len
+        self.header.ty_len.len()
     }
     
     pub const fn is_empty(&self) -> bool {
-        self.len == 0
+        self.len() == 0
     }
     
     pub const fn capacity(&self) -> u32 {
@@ -100,7 +98,7 @@ impl Wtf16String {
 
     unsafe fn write(slf: NonNull<Self>, str: &[u16]) {
         unsafe {
-            let offset = (*slf.as_ptr()).len as usize;
+            let offset = (*slf.as_ptr()).header.ty_len.len() as usize;
 
             let data = Self::get_data_ptr(slf);
 

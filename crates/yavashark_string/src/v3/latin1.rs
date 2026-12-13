@@ -11,7 +11,6 @@ use crate::v3::gc::Gc;
 pub struct Latin1String {
     header: StringHeader,
     cap: u32,
-    len: u32,
     phantom: PhantomData<[u8]>,
 }
 
@@ -34,7 +33,6 @@ impl Latin1String {
             ptr.write(Self {
                 header: StringHeader::latin1(0)?,
                 cap,
-                len: 0,
                 phantom: PhantomData,
             });
         }
@@ -58,11 +56,11 @@ impl Latin1String {
     }
 
     pub const fn len(&self) -> u32 {
-        self.len
+        self.header.ty_len.len()
     }
 
     pub const fn is_empty(&self) -> bool {
-        self.len == 0
+        self.len() == 0
     }
 
     pub const fn capacity(&self) -> u32 {
@@ -101,7 +99,7 @@ impl Latin1String {
 
     unsafe fn write(slf: NonNull<Self>, str: &[u8]) {
         unsafe {
-            let offset = (*slf.as_ptr()).len as usize;
+            let offset = (*slf.as_ptr()).header.ty_len.len() as usize;
 
             let data = Self::get_data_ptr(slf);
 

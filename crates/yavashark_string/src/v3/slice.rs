@@ -7,7 +7,6 @@ use crate::v3::{StringHeader, Type, YSString};
 pub struct SliceString {
     header: StringHeader,
     start: u32,
-    len: u32,
     ptr: Gc<StringHeader>,
 }
 
@@ -24,7 +23,6 @@ impl SliceString {
             return Some(Gc::new(Self {
                 header: StringHeader::slice(new_len).expect("TODO: we need to remove this somehow"),
                 start: new_start,
-                len: new_len,
                 ptr: slice.ptr,
             }));
         }
@@ -34,16 +32,15 @@ impl SliceString {
         Some(Gc::new(Self {
             header: StringHeader::slice(len).expect("TODO: we need to remove this somehow"),
             start: range.start,
-            len,
             ptr: str.data,
         }))
     }
 
     pub const fn len(&self) -> u32 {
-        self.len
+        self.header.ty_len.len()
     }
 
     pub const fn is_empty(&self) -> bool {
-        self.len == 0
+        self.len() == 0
     }
 }
