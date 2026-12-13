@@ -59,15 +59,7 @@ impl YSString {
 
     #[must_use]
     pub const fn len(self) -> u32 {
-        unsafe {
-            match self.get_ref() {
-                InnerRef::Ascii(ptr) => ptr.as_ref().len(),
-                InnerRef::Wtf16(ptr) => ptr.as_ref().len(),
-                InnerRef::Slice(ptr) => ptr.as_ref().len(),
-                InnerRef::Rope(ptr) => ptr.as_ref().len(),
-                InnerRef::External(ptr) => ptr.as_ref().len(),
-            }
-        }
+        self.header().ty_len.len()
     }
 
     #[must_use]
