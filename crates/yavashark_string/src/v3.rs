@@ -14,7 +14,6 @@ mod latin1;
 mod external;
 mod gc;
 mod rope;
-mod rope_slice;
 mod slice;
 mod wtf;
 mod header;
@@ -23,7 +22,6 @@ use crate::v3::latin1::Latin1String;
 use crate::v3::external::ExternalString;
 use crate::v3::gc::{Gc, Refed};
 use crate::v3::rope::RopeString;
-use crate::v3::rope_slice::RopeSliceString;
 use crate::v3::slice::SliceString;
 use crate::v3::wtf::Wtf16String;
 use std::alloc;
@@ -67,7 +65,6 @@ impl YSString {
                 InnerRef::Wtf16(ptr) => ptr.as_ref().len(),
                 InnerRef::Slice(ptr) => ptr.as_ref().len(),
                 InnerRef::Rope(ptr) => ptr.as_ref().len(),
-                InnerRef::RopeSlice(ptr) => ptr.as_ref().len(),
                 InnerRef::External(ptr) => ptr.as_ref().len(),
             }
         }
@@ -112,7 +109,6 @@ impl YSString {
                 Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
                 Type::Slice => InnerRef::Slice(ptr.cast()),
                 Type::Rope => InnerRef::Rope(ptr.cast()),
-                Type::RopeSlice => InnerRef::RopeSlice(ptr.cast()),
                 Type::External => InnerRef::External(ptr.cast()),
             }
         }
@@ -139,6 +135,5 @@ enum InnerRef<'a> {
     Wtf16(Refed<'a, Wtf16String>),
     Slice(Refed<'a, SliceString>),
     Rope(Refed<'a, RopeString>),
-    RopeSlice(Refed<'a, RopeSliceString>),
     External(Refed<'a, ExternalString>),
 }

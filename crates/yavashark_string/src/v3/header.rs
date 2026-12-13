@@ -21,8 +21,7 @@ pub enum Type {
     Wtf16 = 1,
     Slice = 2,
     Rope = 3,
-    RopeSlice = 4,
-    External = 5,
+    External = 4,
 }
 
 impl Type {
@@ -32,8 +31,7 @@ impl Type {
             1 => Some(Self::Wtf16),
             2 => Some(Self::Slice),
             3 => Some(Self::Rope),
-            4 => Some(Self::RopeSlice),
-            5 => Some(Self::External),
+            4 => Some(Self::External),
             _ => None,
         }
     }
@@ -103,10 +101,6 @@ impl StringHeader {
 
     pub const fn rope(len: u32) -> Option<Self> {
         Self::new(Type::Rope, len)
-    }
-
-    pub const fn rope_slice(len: u32) -> Option<Self> {
-        Self::new(Type::RopeSlice, len)
     }
 
     pub const fn external(len: u32) -> Option<Self> {
