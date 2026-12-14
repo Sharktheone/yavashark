@@ -19,7 +19,7 @@ mod wtf;
 mod header;
 
 use crate::v3::latin1::Latin1String;
-use crate::v3::external::ExternalString;
+use crate::v3::external::ExternalLatin1;
 use crate::v3::gc::{Gc, Refed};
 use crate::v3::rope::RopeString;
 use crate::v3::slice::SliceString;
@@ -127,5 +127,5 @@ enum InnerRef<'a> {
     Wtf16(Refed<'a, Wtf16String>),
     Slice(Refed<'a, SliceString>),
     Rope(Refed<'a, RopeString>),
-    External(Refed<'a, ExternalString>),
+    External(Refed<'a, ExternalLatin1>),
 }
