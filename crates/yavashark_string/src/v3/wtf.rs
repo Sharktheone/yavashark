@@ -10,6 +10,7 @@ use crate::v3::gc::Gc;
 pub struct Wtf16String {
     header: StringHeader,
     cap: u32,
+    write: u32,
     phantom: PhantomData<[u16]>,
 }
 
@@ -32,6 +33,7 @@ impl Wtf16String {
             ptr.write(Self {
                 header: StringHeader::wtf16(0)?,
                 cap,
+                write: 0,
                 phantom: PhantomData,
             });
         }

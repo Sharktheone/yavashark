@@ -11,6 +11,7 @@ use crate::v3::gc::Gc;
 pub struct Latin1String {
     header: StringHeader,
     cap: u32,
+    write: u32,
     phantom: PhantomData<[u8]>,
 }
 
@@ -33,6 +34,7 @@ impl Latin1String {
             ptr.write(Self {
                 header: StringHeader::latin1(0)?,
                 cap,
+                write: 0,
                 phantom: PhantomData,
             });
         }
