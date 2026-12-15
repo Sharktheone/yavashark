@@ -17,6 +17,7 @@ mod rope;
 mod slice;
 mod wtf;
 mod header;
+mod inner;
 
 use crate::v3::latin1::Latin1String;
 use crate::v3::external::ExternalLatin1;
