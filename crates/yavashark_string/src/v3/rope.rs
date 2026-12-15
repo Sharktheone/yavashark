@@ -11,12 +11,12 @@ pub struct RopeString {
 }
 
 impl RopeString {
-    pub fn new(a: YSString, b: YSString) -> Gc<RopeString> {
-        Gc::new(Self {
-            header: StringHeader::rope(a.len() + b.len()).expect("TODO: We somehow need to remove tis expect ig"),
+    pub fn new(a: YSString, b: YSString) -> Option<Gc<RopeString>> {
+        Some(Gc::new(Self {
+            header: StringHeader::rope(a.len() + b.len())?,
             left: a.data,
             right: b.data,
-        })
+        }))
     }
 
     pub const fn right(&self) -> YSString {

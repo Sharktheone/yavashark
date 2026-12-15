@@ -21,7 +21,7 @@ impl SliceString {
             let new_len = range.end - range.start;
 
             return Some(Gc::new(Self {
-                header: StringHeader::slice(new_len).expect("TODO: we need to remove this somehow"),
+                header: StringHeader::slice(new_len)?,
                 start: new_start,
                 ptr: slice.ptr,
             }));
@@ -30,7 +30,7 @@ impl SliceString {
         let len = range.end - range.start;
 
         Some(Gc::new(Self {
-            header: StringHeader::slice(len).expect("TODO: we need to remove this somehow"),
+            header: StringHeader::slice(len)?,
             start: range.start,
             ptr: str.data,
         }))
