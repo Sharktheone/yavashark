@@ -21,7 +21,10 @@ pub enum Type {
     Wtf16 = 1,
     Slice = 2,
     Rope = 3,
-    External = 4,
+    ExternalLatin1 = 4,
+    ExternalWtf16 = 5,
+    InlineLatin1 = 6,
+    InlineWtf16 = 7,
 }
 
 impl Type {
@@ -31,7 +34,10 @@ impl Type {
             1 => Some(Self::Wtf16),
             2 => Some(Self::Slice),
             3 => Some(Self::Rope),
-            4 => Some(Self::External),
+            4 => Some(Self::ExternalLatin1),
+            5 => Some(Self::ExternalWtf16),
+            6 => Some(Self::InlineLatin1),
+            7 => Some(Self::InlineWtf16),
             _ => None,
         }
     }
@@ -103,10 +109,21 @@ impl StringHeader {
         Self::new(Type::Rope, len)
     }
 
-    pub const fn external(len: u32) -> Option<Self> {
-        Self::new(Type::External, len)
+    pub const fn external_latin1(len: u32) -> Option<Self> {
+        Self::new(Type::ExternalLatin1, len)
     }
 
+    pub const fn external_wtf16(len: u32) -> Option<Self> {
+        Self::new(Type::ExternalWtf16, len)
+    }
+
+    pub const fn inline_latin1(len: u32) -> Option<Self> {
+        Self::new(Type::InlineLatin1, len)
+    }
+
+    pub const fn inline_wtf16(len: u32) -> Option<Self> {
+        Self::new(Type::InlineWtf16, len)
+    }
 
     pub const fn ty(&self) -> Type {
         self.ty_len.ty()
