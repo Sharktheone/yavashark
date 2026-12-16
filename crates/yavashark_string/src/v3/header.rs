@@ -79,6 +79,15 @@ impl TypeAndLen {
     pub const fn parts(self) -> (Type, u32) {
         (self.ty(), self.len())
     }
+
+    pub const fn set_len(&mut self, len: u32) {
+        debug_assert!(len <= Self::LEN_MAX, "Length exceeds maximum allowed value");
+
+        let ty_bits = self.0 & !Self::LEN_MASK; // Clear the length bits
+        let len_bits = len & Self::LEN_MASK; // Ensure length fits in 29 bits
+
+        self.0 = ty_bits | len_bits; // Combine type and new length
+    }
 }
 
 impl StringHeader {
