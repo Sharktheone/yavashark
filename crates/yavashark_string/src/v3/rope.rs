@@ -1,37 +1,30 @@
 use std::ptr::NonNull;
 use crate::v3::gc::Gc;
 use crate::v3::{StringHeader, Type, YSString};
+use crate::v3::inner::StringInner;
 
 #[repr(C)]
 #[derive(Debug, Clone)]
 pub struct RopeString {
     header: StringHeader,
-    left: Gc<StringHeader>,
-    right: Gc<StringHeader>,
+    left: StringInner,
+    right: StringInner,
 }
 
 impl RopeString {
     pub fn new(a: YSString, b: YSString) -> Option<Gc<RopeString>> {
         Some(Gc::new(Self {
             header: StringHeader::rope(a.len() + b.len())?,
-            left: a.data,
-            right: b.data,
+            left: a.inner,
+            right: b.inner,
         }))
     }
 
     pub const fn right(&self) -> YSString {
-        YSString::create(self.right)
+        YSString::from_inner(self.right)
     }
 
     pub const fn left(&self) -> YSString {
-        YSString::create(self.left)
-    }
-
-    pub const fn len(&self) -> u32 {
-        self.left().len() + self.right().len()
-    }
-
-    pub const fn is_empty(&self) -> bool {
-        self.len() == 0
+        YSString::from_inner(self.left)
     }
 }
