@@ -77,7 +77,7 @@ impl TypeAndLen {
 
 impl StringHeader {
     pub const fn new(ty: Type, len: u32) -> Option<Self> {
-        let Some(ty_len) = TypeAndLen::new(Type::Latin1, len) else {
+        let Some(ty_len) = TypeAndLen::new(ty, len) else {
             return None;
         };
 
