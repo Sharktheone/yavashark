@@ -106,6 +106,9 @@ impl Latin1String {
             let data = Self::get_data_ptr(slf);
 
             data[offset..offset + str.len()].copy_from_slice(str);
+
+            (*slf.as_ptr()).header.ty_len.set_len(str.len() as u32);
+            (*slf.as_ptr()).write = str.len() as u32;
         }
     }
 
