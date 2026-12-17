@@ -261,6 +261,84 @@ impl StringInner {
             },
         }
     }
+}
+
+#[derive(Copy, Clone, Debug, Default)]
+pub struct Latin1Str {
+    data: [u8; 6],
+    _pad: [u8; 2],
+}
+
+const _: () = assert!(size_of::<Latin1Str>() == 8);
+
+impl Latin1Str {
+    pub fn new(data: [u8; 6]) -> Self {
+        Self {
+            data,
+            _pad: [0; 2],
+        }
+    }
+
+    pub fn as_bits(self) -> u64 {
+        let mut data = [0u8; 8];
+
+        data[0..6].copy_from_slice(&self.data);
+
+        u64::from_le_bytes(data)
+    }
+
+    pub fn as_ref(&self) -> &[u8] {
+        &self.data[0..self.len() as usize]
+    }
+
+    fn len(self) -> u32 {
+        let mut bits = self.as_bits();
+
+        bits -= 0x0000_0101_0101_0101;
+        bits &= 0xFFFF_8080_8080_8080;
+
+        let zeros = bits.trailing_zeros();
+
+        zeros / 8
+
+
+    }
+}
+
+#[derive(Copy, Clone, Debug, Default)]
+pub struct Wtf16Str {
+    data: [u16; 3],
+    _pad: [u8; 2],
+}
+
+impl Wtf16Str {
+
+    pub fn new(data: [u16; 3]) -> Self {
+        Self {
+            data,
+            _pad: [0; 2],
+        }
+    }
+
+    pub fn as_bits(self) -> u64 {
+        let mut data = [0u8; 8];
+
+        data[0..6].copy_from_slice(&self.data);
+
+        u64::from_le_bytes(data)
+    }
+
+    pub fn as_ref(&self) -> &[u16] {
+        &self.data[0..self.len() as usize]
+    }
+
+    fn len(self) -> u32 {
+        let mut bits = self.as_bits();
+
+        bits -= 0x0000_0101_0101_0101;
+        bits &= 0xFFFF_8080_8080_8080;
+
+        let zeros = bits.trailing_zeros();
 
 
 
