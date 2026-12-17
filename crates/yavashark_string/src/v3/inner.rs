@@ -15,8 +15,8 @@ pub struct StringInner {
 
 pub enum StringRepr<'a> {
     Ptr(Refed<'a, StringHeader>),
-    Latin1([u8; 6]),
-    Wtf16([u16; 3]),
+    Latin1(Latin1Str),
+    Wtf16(Wtf16Str),
 }
 
 #[repr(u64)]
