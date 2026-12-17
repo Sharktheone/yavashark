@@ -1,5 +1,6 @@
 use std::fmt::{Debug, Formatter};
 use std::marker::PhantomData;
+use std::num::NonZeroUsize;
 use std::ptr::NonNull;
 
 
@@ -60,6 +61,14 @@ pub struct Refed<'a, T> {
     phantom: PhantomData<&'a T>,
 }
 
+impl<T> Clone for Refed<'_, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<T> Copy for Refed<'_, T> {}
+
 impl<T> From<NonNull<T>> for Refed<'_, T> {
     fn from(ptr: NonNull<T>) -> Self {
         Refed {
@@ -77,6 +86,7 @@ impl<'a, T> Refed<'a, T> {
             phantom: PhantomData,
         }
     }
+
     pub const fn cast<U>(self) -> Refed<'a, U> {
         Refed {
             ptr: self.ptr.cast(),
