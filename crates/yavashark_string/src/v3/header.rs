@@ -144,6 +144,10 @@ impl StringHeader {
     pub const fn ty(&self) -> Type {
         self.ty_len.ty()
     }
+    
+    pub const fn len(&self) -> u32 {
+        self.ty_len.len()
+    }
 }
 
 impl Debug for TypeAndLen {
