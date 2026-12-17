@@ -1,5 +1,12 @@
 use std::cell::Cell;
 use std::fmt::Debug;
+use crate::v3::external::{ExternalLatin1, ExternalWtf16};
+use crate::v3::gc::Refed;
+use crate::v3::inner::{Latin1, Latin1Str};
+use crate::v3::latin1::Latin1String;
+use crate::v3::rope::RopeString;
+use crate::v3::slice::SliceString;
+use crate::v3::wtf::Wtf16String;
 
 #[repr(C)]
 #[derive(Clone)]
@@ -168,4 +175,30 @@ impl Debug for StringHeader {
             .field("hash", &self.hash.get())
             .finish()
     }
+}
+
+
+macro_rules! cast {
+    ($name:ident, $ty:ident, $str:ty) => {
+        pub fn $name(self) -> Option<Refed<'a, $str>> {
+            //TODO: in theory someone could cast a Refed<'a, u32> to Self but i guess this is out of scope
+            let r = unsafe { self.as_ref() };
+            
+            if r.ty() != Type::$ty {
+                return None
+            }
+            
+            Some(self.cast())
+        }
+    };
+}
+
+impl<'a> Refed<'a, StringHeader> {
+    cast!(as_latin1, Latin1, Latin1String);
+    cast!(as_wtf16, Wtf16, Wtf16String);
+    cast!(as_slice, Slice, SliceString);
+    cast!(as_rope, Rope, RopeString);
+    cast!(as_ext_latin1, ExternalLatin1, ExternalLatin1);
+    cast!(as_ext_wtf16, ExternalWtf16, ExternalWtf16);
+
 }
