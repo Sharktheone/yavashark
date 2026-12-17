@@ -1,3 +1,4 @@
+use std::cell::Cell;
 use std::hint::unreachable_unchecked;
 use std::num::NonZeroUsize;
 use std::ptr::NonNull;
@@ -8,7 +9,7 @@ use crate::v3::header::StringHeader;
 pub const INLINE_LATIN1_CAP: usize = 6;
 pub const INLINE_WTF16_CAP: usize = 3;
 
-#[derive(Copy, Clone)]
+#[derive(Debug, Copy, Clone)]
 pub struct StringInner {
     data: u64,
 }
@@ -20,6 +21,7 @@ pub enum StringRepr<'a> {
 }
 
 #[repr(u64)]
+#[derive(PartialEq, Eq, Copy, Clone, Debug)]
 pub enum InnerType {
     Ptr = 0,
     Latin1 = LATIN1_TAG,
@@ -32,7 +34,7 @@ pub const WTF16_TAG: u64 = 0x0002_0000_0000_0000;
 const LO: u64 = 0x0101_0101_0101_0101;
 const HI: u64 = 0x8080_8080_8080_8080;
 
-trait Latin1 {
+pub trait Latin1 {
     type Ret;
 
     fn get(self) -> Self::Ret;
@@ -49,7 +51,7 @@ impl Latin1 for [u8; 6] {
         let mut i = 0;
 
         while i < self.len() {
-            bits |= (self[i] as u64) << (i * 8);
+            bits |= u64::from(self[i]) << (i * 8);
             i += 1;
         }
 
@@ -78,7 +80,7 @@ impl Latin1 for &[u8] {
         let mut i = 0;
 
         while i < self.len() {
-            bits |= (self[i] as u64) << (i * 8);
+            bits |= u64::from(self[i]) << (i * 8);
             i += 1;
         }
 
@@ -91,7 +93,7 @@ impl Latin1 for &[u8] {
     }
 }
 
-trait Wtf16 {
+pub trait Wtf16 {
     type Ret;
 
 
@@ -340,6 +342,11 @@ impl Wtf16Str {
 
         let zeros = bits.trailing_zeros();
 
+        zeros / 16
 
 
+    }
 }
+
+
+
