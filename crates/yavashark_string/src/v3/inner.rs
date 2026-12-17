@@ -66,6 +66,9 @@ impl Latin1 for &[u8] {
 
 
     fn get(self) -> Self::Ret {
+        if self.len() > 6 {
+            return None;
+        }
 
 
 
