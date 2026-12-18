@@ -331,7 +331,11 @@ impl Wtf16Str {
     pub fn as_bits(self) -> u64 {
         let mut data = [0u8; 8];
 
-        data[0..6].copy_from_slice(&self.data);
+        let ptr = unsafe {
+            std::slice::from_raw_parts(self.data.as_ptr().cast::<u8>(), 6)
+        };
+
+        data[0..6].copy_from_slice(ptr);
 
         u64::from_le_bytes(data)
     }
