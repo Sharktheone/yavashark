@@ -273,8 +273,9 @@ pub struct Latin1Str {
 
 const _: () = assert!(size_of::<Latin1Str>() == 8);
 
+
 impl Latin1Str {
-    pub fn new(data: [u8; 6]) -> Self {
+    pub const fn new(data: [u8; 6]) -> Self {
         Self {
             data,
             _pad: [0; 2],
@@ -321,7 +322,7 @@ pub struct Wtf16Str {
 
 impl Wtf16Str {
 
-    pub fn new(data: [u16; 3]) -> Self {
+    pub const fn new(data: [u16; 3]) -> Self {
         Self {
             data,
             _pad: [0; 2],
