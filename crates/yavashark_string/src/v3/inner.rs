@@ -250,7 +250,7 @@ impl StringInner {
                     data[i] = ((self.data >> (i * 8)) & 0xFF) as u8;
                     i += 1;
                 }
-                StringRepr::Latin1(data)
+                StringRepr::Latin1(data.into())
             },
             InnerType::Wtf16 => {
                 let mut data = [0u16; 3];
@@ -259,7 +259,7 @@ impl StringInner {
                     data[i] = ((self.data >> (i * 16)) & 0xFFFF) as u16;
                     i += 1;
                 }
-                StringRepr::Wtf16(data)
+                StringRepr::Wtf16(data.into())
             },
         }
     }
@@ -307,6 +307,12 @@ impl Latin1Str {
     }
 }
 
+impl From<[u8; 6]> for Latin1Str {
+    fn from(data: [u8; 6]) -> Self {
+        Self::new(data)
+    }
+}
+
 #[derive(Copy, Clone, Debug, Default)]
 pub struct Wtf16Str {
     data: [u16; 3],
@@ -348,5 +354,10 @@ impl Wtf16Str {
     }
 }
 
+impl From<[u16; 3]> for Wtf16Str {
+    fn from(data: [u16; 3]) -> Self {
+        Self::new(data)
+    }
+}
 
 
