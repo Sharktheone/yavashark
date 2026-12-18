@@ -30,8 +30,6 @@ pub enum Type {
     Rope = 3,
     ExternalLatin1 = 4,
     ExternalWtf16 = 5,
-    InlineLatin1 = 6,
-    InlineWtf16 = 7,
 }
 
 impl Type {
@@ -43,8 +41,6 @@ impl Type {
             3 => Some(Self::Rope),
             4 => Some(Self::ExternalLatin1),
             5 => Some(Self::ExternalWtf16),
-            6 => Some(Self::InlineLatin1),
-            7 => Some(Self::InlineWtf16),
             _ => None,
         }
     }
@@ -133,18 +129,10 @@ impl StringHeader {
         Self::new(Type::ExternalWtf16, len)
     }
 
-    pub const fn inline_latin1(len: u32) -> Option<Self> {
-        Self::new(Type::InlineLatin1, len)
-    }
-
-    pub const fn inline_wtf16(len: u32) -> Option<Self> {
-        Self::new(Type::InlineWtf16, len)
-    }
-
     pub const fn ty(&self) -> Type {
         self.ty_len.ty()
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.ty_len.len()
     }
@@ -187,11 +175,11 @@ macro_rules! cast {
         pub fn $name(self) -> Option<Refed<'a, $str>> {
             //TODO: in theory someone could cast a Refed<'a, u32> to Self but i guess this is out of scope
             let r = unsafe { self.as_ref() };
-            
+
             if r.ty() != Type::$ty {
                 return None
             }
-            
+
             Some(self.cast())
         }
     };
