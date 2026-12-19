@@ -1,10 +1,10 @@
+use crate::v3::gc::Gc;
 use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ops::Deref;
 use std::ptr::NonNull;
 use std::{alloc, slice};
-use crate::v3::gc::Gc;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -82,7 +82,6 @@ impl Latin1String {
             .pad_to_align()
     }
 
-
     unsafe fn get_data_ptr<'a>(slf: NonNull<Self>) -> &'a mut [u8] {
         unsafe {
             let ptr = slf.offset(1).cast::<u8>();
@@ -124,8 +123,6 @@ impl Latin1String {
 impl Deref for Latin1String {
     type Target = [u8];
     fn deref(&self) -> &Self::Target {
-        unsafe {
-            Self::get_data_ptr_ref(NonNull::from_ref(self))
-        }
+        unsafe { Self::get_data_ptr_ref(NonNull::from_ref(self)) }
     }
 }

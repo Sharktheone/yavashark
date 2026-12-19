@@ -10,18 +10,22 @@
 
 // There should also be an optimization which the interpreter can do when it sees that a string is being mutated while not being shared.
 
-mod latin1;
 mod external;
 mod gc;
+mod header;
+mod inner;
+mod latin1;
 mod rope;
 mod slice;
 mod wtf;
-mod header;
-mod inner;
 
-use crate::v3::latin1::Latin1String;
 use crate::v3::external::{ExternalLatin1, ExternalWtf16};
 use crate::v3::gc::{Gc, Refed};
+use crate::v3::header::{StringHeader, Type};
+use crate::v3::inner::{
+    INLINE_LATIN1_CAP, InnerType, Latin1Str, StringInner, StringRepr, Wtf16Str,
+};
+use crate::v3::latin1::Latin1String;
 use crate::v3::rope::RopeString;
 use crate::v3::slice::SliceString;
 use crate::v3::wtf::Wtf16String;
@@ -33,8 +37,6 @@ use std::marker::PhantomData;
 use std::mem::ManuallyDrop;
 use std::ops::{Deref, Range};
 use std::ptr::NonNull;
-use crate::v3::header::{StringHeader, Type};
-use crate::v3::inner::{InnerType, Latin1Str, StringInner, StringRepr, Wtf16Str, INLINE_LATIN1_CAP};
 
 #[derive(Copy, Clone)]
 pub struct YSString {
@@ -50,9 +52,7 @@ impl YSString {
 
         let latin1 = Latin1String::new(slice)?;
 
-        Some(
-            Self::create(latin1.cast())
-        )
+        Some(Self::create(latin1.cast()))
     }
 
     #[must_use]
@@ -63,11 +63,8 @@ impl YSString {
 
         let wtf16 = Wtf16String::new(slice)?;
 
-        Some(
-            Self::create(wtf16.cast())
-        )
+        Some(Self::create(wtf16.cast()))
     }
-
 
     #[must_use]
     pub fn concat(a: Self, b: Self) -> Option<Self> {
@@ -86,19 +83,13 @@ impl YSString {
     #[must_use]
     pub fn len(self) -> u32 {
         self.header()
-            .map_or_else(
-                || self.len_inline(),
-                |header| header.ty_len.len()
-            )
+            .map_or_else(|| self.len_inline(), |header| header.ty_len.len())
     }
 
     #[must_use]
     pub fn is_empty(self) -> bool {
         self.len() == 0
     }
-
-
-
 
     #[must_use]
     fn header(&'_ self) -> Option<&'_ StringHeader> {
@@ -116,9 +107,7 @@ impl YSString {
     }
 
     const fn from_inner(inner: StringInner) -> Self {
-        Self {
-            inner,
-        }
+        Self { inner }
     }
 
     fn get_ref(&'_ self) -> InnerRef<'_> {
@@ -135,7 +124,7 @@ impl YSString {
                         Type::ExternalLatin1 => InnerRef::ExternalLatin1(ptr.cast()),
                         Type::ExternalWtf16 => InnerRef::ExternalWtf16(ptr.cast()),
                     }
-                },
+                }
                 StringRepr::Latin1(latin1) => InnerRef::InlineLatin1(latin1),
                 StringRepr::Wtf16(wtf16) => InnerRef::InlineWtf16(wtf16),
             }
@@ -145,13 +134,10 @@ impl YSString {
     #[must_use]
     fn ty(self) -> Type {
         match self.inner.as_repr() {
-            StringRepr::Ptr(ptr) => {
-                unsafe { ptr.as_ref().ty() }
-            },
+            StringRepr::Ptr(ptr) => unsafe { ptr.as_ref().ty() },
             StringRepr::Latin1(_) => Type::Latin1,
             StringRepr::Wtf16(_) => Type::Wtf16,
         }
-
     }
 
     /// returns the length assuming it would be stored inline
@@ -171,9 +157,6 @@ impl YSString {
     }
 }
 
-
-
-
 enum InnerRef<'a> {
     Ascii(Refed<'a, Latin1String>),
     InlineLatin1(Latin1Str),
@@ -183,5 +166,4 @@ enum InnerRef<'a> {
     Rope(Refed<'a, RopeString>),
     ExternalLatin1(Refed<'a, ExternalLatin1>),
     ExternalWtf16(Refed<'a, ExternalWtf16>),
-
 }

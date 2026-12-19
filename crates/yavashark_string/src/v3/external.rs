@@ -24,8 +24,6 @@ impl Drop for ExternalLatin1 {
     }
 }
 
-
-
 #[repr(C)]
 #[derive(Debug)]
 pub struct ExternalWtf16 {
@@ -49,4 +47,3 @@ impl Drop for ExternalWtf16 {
         }
     }
 }
-

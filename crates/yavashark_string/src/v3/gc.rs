@@ -3,9 +3,8 @@ use std::marker::PhantomData;
 use std::num::NonZeroUsize;
 use std::ptr::NonNull;
 
-
 #[repr(transparent)]
-pub struct Gc<T> (NonNull<T>);
+pub struct Gc<T>(NonNull<T>);
 
 impl<T> Debug for Gc<T> {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {

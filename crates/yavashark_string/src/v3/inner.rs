@@ -1,10 +1,9 @@
+use crate::v3::gc::{Gc, Refed};
+use crate::v3::header::StringHeader;
 use std::cell::Cell;
 use std::hint::unreachable_unchecked;
 use std::num::NonZeroUsize;
 use std::ptr::NonNull;
-use crate::v3::gc::{Gc, Refed};
-use crate::v3::header::StringHeader;
-
 
 pub const INLINE_LATIN1_CAP: usize = 6;
 pub const INLINE_WTF16_CAP: usize = 3;
@@ -41,11 +40,9 @@ pub trait Latin1 {
 }
 
 impl Latin1 for [u8; 6] {
-
     type Ret = StringInner;
 
     fn get(self) -> Self::Ret {
-
         let mut bits = 0u64;
 
         let mut i = 0;
@@ -57,22 +54,17 @@ impl Latin1 for [u8; 6] {
 
         let data = bits | LATIN1_TAG;
 
-        unsafe {
-            StringInner::from_bits(data)
-        }
+        unsafe { StringInner::from_bits(data) }
     }
 }
 
 impl Latin1 for &[u8] {
     type Ret = Option<StringInner>;
 
-
     fn get(self) -> Self::Ret {
         if self.len() > 6 {
             return None;
         }
-
-
 
         //TODO: use three overlapping u16 reads for performance
         let mut bits = 0u64;
@@ -84,18 +76,14 @@ impl Latin1 for &[u8] {
             i += 1;
         }
 
-
         let data = bits | LATIN1_TAG;
 
-        unsafe {
-            Some(StringInner::from_bits(data))
-        }
+        unsafe { Some(StringInner::from_bits(data)) }
     }
 }
 
 pub trait Wtf16 {
     type Ret;
-
 
     fn get(self) -> Self::Ret;
 }
@@ -103,7 +91,6 @@ pub trait Wtf16 {
 impl Wtf16 for [u16; 3] {
     type Ret = StringInner;
     fn get(self) -> Self::Ret {
-
         let mut bits = 0u64;
 
         let mut i = 0;
@@ -115,14 +102,11 @@ impl Wtf16 for [u16; 3] {
 
         let data = bits | WTF16_TAG;
 
-        unsafe {
-            StringInner::from_bits(data)
-        }
+        unsafe { StringInner::from_bits(data) }
     }
 }
 
 impl Wtf16 for &[u16] {
-
     type Ret = Option<StringInner>;
 
     fn get(self) -> Self::Ret {
@@ -142,9 +126,7 @@ impl Wtf16 for &[u16] {
 
         let data = bits | WTF16_TAG;
 
-        unsafe {
-            Some(StringInner::from_bits(data))
-        }
+        unsafe { Some(StringInner::from_bits(data)) }
     }
 }
 
@@ -165,9 +147,7 @@ impl StringInner {
 
     /// SAFETY: The caller must ensure that the bits represent a valid string representation.
     pub const unsafe fn from_bits(bits: u64) -> Self {
-        let this = Self {
-            data: bits,
-        };
+        let this = Self { data: bits };
 
         debug_assert!(
             match this.tag() {
@@ -199,7 +179,7 @@ impl StringInner {
 
                 // SAFETY: This branch cannot be reached since the only code constructing is ourselves and the unsafe from_bits function
                 unsafe { unreachable_unchecked() }
-            },
+            }
         }
     }
 
@@ -227,7 +207,6 @@ impl StringInner {
         }
     }
 
-
     pub fn as_ptr(&self) -> Option<Refed<'_, StringHeader>> {
         if self.is_ptr() {
             Some(unsafe { self.to_ptr() })
@@ -242,7 +221,7 @@ impl StringInner {
                 let ptr = unsafe { self.to_ptr() };
 
                 StringRepr::Ptr(ptr)
-            },
+            }
             InnerType::Latin1 => {
                 let mut data = [0u8; 6];
                 let mut i = 0;
@@ -251,7 +230,7 @@ impl StringInner {
                     i += 1;
                 }
                 StringRepr::Latin1(data.into())
-            },
+            }
             InnerType::Wtf16 => {
                 let mut data = [0u16; 3];
                 let mut i = 0;
@@ -260,7 +239,7 @@ impl StringInner {
                     i += 1;
                 }
                 StringRepr::Wtf16(data.into())
-            },
+            }
         }
     }
 }
@@ -273,13 +252,9 @@ pub struct Latin1Str {
 
 const _: () = assert!(size_of::<Latin1Str>() == 8);
 
-
 impl Latin1Str {
     pub const fn new(data: [u8; 6]) -> Self {
-        Self {
-            data,
-            _pad: [0; 2],
-        }
+        Self { data, _pad: [0; 2] }
     }
 
     pub fn as_bits(self) -> u64 {
@@ -303,8 +278,6 @@ impl Latin1Str {
         let zeros = bits.trailing_zeros();
 
         zeros / 8
-
-
     }
 }
 
@@ -321,20 +294,14 @@ pub struct Wtf16Str {
 }
 
 impl Wtf16Str {
-
     pub const fn new(data: [u16; 3]) -> Self {
-        Self {
-            data,
-            _pad: [0; 2],
-        }
+        Self { data, _pad: [0; 2] }
     }
 
     pub fn as_bits(self) -> u64 {
         let mut data = [0u8; 8];
 
-        let ptr = unsafe {
-            std::slice::from_raw_parts(self.data.as_ptr().cast::<u8>(), 6)
-        };
+        let ptr = unsafe { std::slice::from_raw_parts(self.data.as_ptr().cast::<u8>(), 6) };
 
         data[0..6].copy_from_slice(ptr);
 
@@ -354,8 +321,6 @@ impl Wtf16Str {
         let zeros = bits.trailing_zeros();
 
         zeros / 16
-
-
     }
 }
 
@@ -364,5 +329,3 @@ impl From<[u16; 3]> for Wtf16Str {
         Self::new(data)
     }
 }
-
-

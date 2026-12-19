@@ -1,9 +1,9 @@
+use crate::v3::gc::Gc;
 use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 use std::{alloc, slice};
-use crate::v3::gc::Gc;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -55,19 +55,18 @@ impl Wtf16String {
 
         Some(slf)
     }
-    
+
     pub const fn len(&self) -> u32 {
         self.header.ty_len.len()
     }
-    
+
     pub const fn is_empty(&self) -> bool {
         self.len() == 0
     }
-    
+
     pub const fn capacity(&self) -> u32 {
         self.cap
     }
-
 }
 
 impl Wtf16String {

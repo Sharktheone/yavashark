@@ -1,7 +1,7 @@
-use std::ptr::NonNull;
 use crate::v3::gc::Gc;
-use crate::v3::{StringHeader, Type, YSString};
 use crate::v3::inner::StringInner;
+use crate::v3::{StringHeader, Type, YSString};
+use std::ptr::NonNull;
 
 #[repr(C)]
 #[derive(Debug, Clone)]

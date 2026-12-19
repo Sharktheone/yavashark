@@ -1,5 +1,3 @@
-use std::cell::Cell;
-use std::fmt::Debug;
 use crate::v3::external::{ExternalLatin1, ExternalWtf16};
 use crate::v3::gc::Refed;
 use crate::v3::inner::{Latin1, Latin1Str};
@@ -7,6 +5,8 @@ use crate::v3::latin1::Latin1String;
 use crate::v3::rope::RopeString;
 use crate::v3::slice::SliceString;
 use crate::v3::wtf::Wtf16String;
+use std::cell::Cell;
+use std::fmt::Debug;
 
 #[repr(C)]
 #[derive(Clone)]
@@ -50,8 +50,6 @@ impl TypeAndLen {
     pub const LEN_MAX: u32 = 0x1FFF_FFFF; // 29 bits
     const LEN_MASK: u32 = 0x1FFF_FFFF; // 29
     const TYPE_OFFSET: u32 = 29; // 3 bits
-
-
 
     const fn new(ty: Type, len: u32) -> Option<Self> {
         if len > Self::LEN_MAX {
@@ -169,7 +167,6 @@ impl Debug for StringHeader {
     }
 }
 
-
 macro_rules! cast {
     ($name:ident, $ty:ident, $str:ty) => {
         pub fn $name(self) -> Option<Refed<'a, $str>> {
@@ -177,7 +174,7 @@ macro_rules! cast {
             let r = unsafe { self.as_ref() };
 
             if r.ty() != Type::$ty {
-                return None
+                return None;
             }
 
             Some(self.cast())
@@ -192,5 +189,4 @@ impl<'a> Refed<'a, StringHeader> {
     cast!(as_rope, Rope, RopeString);
     cast!(as_ext_latin1, ExternalLatin1, ExternalLatin1);
     cast!(as_ext_wtf16, ExternalWtf16, ExternalWtf16);
-
 }
