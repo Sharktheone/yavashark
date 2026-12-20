@@ -1,11 +1,14 @@
 use crate::v3::StringHeader;
 
+
+pub type Latin1Drop = Option<unsafe extern "C" fn(*const u8, u32)>,;
+
 #[repr(C)]
 #[derive(Debug)]
 pub struct ExternalLatin1 {
     header: StringHeader,
     data: *const u8,
-    drop: Option<unsafe extern "C" fn(*const u8, u32)>,
+    drop: Latin1Drop,
 }
 
 impl ExternalLatin1 {
@@ -24,12 +27,16 @@ impl Drop for ExternalLatin1 {
     }
 }
 
+
+
+pub type Wtf16Drop = Option<unsafe extern "C" fn(*const u16, u32)>,;
+
 #[repr(C)]
 #[derive(Debug)]
 pub struct ExternalWtf16 {
     header: StringHeader,
     data: *const u16,
-    drop: Option<unsafe extern "C" fn(*const u16, u32)>,
+    drop: Wtf16Drop,
 }
 
 impl ExternalWtf16 {
