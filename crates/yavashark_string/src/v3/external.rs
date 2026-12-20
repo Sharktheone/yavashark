@@ -1,7 +1,8 @@
+use crate::v3::gc::Gc;
 use crate::v3::StringHeader;
 
 
-pub type Latin1Drop = Option<unsafe extern "C" fn(*const u8, u32)>,;
+pub type Latin1Drop = Option<unsafe extern "C" fn(*const u8, u32)>;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -12,6 +13,16 @@ pub struct ExternalLatin1 {
 }
 
 impl ExternalLatin1 {
+    pub fn new(data: *const u8, len: u32, drop: Latin1Drop) -> Option<Gc<Self>> {
+        let this = Self {
+            header: StringHeader::external_latin1(len)?,
+            data,
+            drop,
+        };
+
+        Some(Gc::new(this))
+    }
+
     pub const fn len(&self) -> u32 {
         self.header.ty_len.len()
     }
@@ -29,7 +40,7 @@ impl Drop for ExternalLatin1 {
 
 
 
-pub type Wtf16Drop = Option<unsafe extern "C" fn(*const u16, u32)>,;
+pub type Wtf16Drop = Option<unsafe extern "C" fn(*const u16, u32)>;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -40,6 +51,16 @@ pub struct ExternalWtf16 {
 }
 
 impl ExternalWtf16 {
+    pub fn new(data: *const u16, len: u32, drop: Wtf16Drop) -> Option<Gc<Self>> {
+        let this = Self {
+            header: StringHeader::external_wtf16(len)?,
+            data,
+            drop,
+        };
+
+        Some(Gc::new(this))
+    }
+
     pub const fn len(&self) -> u32 {
         self.header.ty_len.len()
     }
