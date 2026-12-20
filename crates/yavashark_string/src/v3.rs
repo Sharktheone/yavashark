@@ -117,7 +117,7 @@ impl YSString {
                     let header = ptr.as_ref();
 
                     match header.ty_len.ty() {
-                        Type::Latin1 => InnerRef::Ascii(ptr.cast()),
+                        Type::Latin1 => InnerRef::Latin1(ptr.cast()),
                         Type::Wtf16 => InnerRef::Wtf16(ptr.cast()),
                         Type::Slice => InnerRef::Slice(ptr.cast()),
                         Type::Rope => InnerRef::Rope(ptr.cast()),
@@ -158,7 +158,7 @@ impl YSString {
 }
 
 enum InnerRef<'a> {
-    Ascii(Refed<'a, Latin1String>),
+    Latin1(Refed<'a, Latin1String>),
     InlineLatin1(Latin1Str),
     InlineWtf16(Wtf16Str),
     Wtf16(Refed<'a, Wtf16String>),
