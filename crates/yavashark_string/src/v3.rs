@@ -45,7 +45,7 @@ pub struct YSString {
 
 impl YSString {
     #[must_use]
-    pub fn new_latin1(slice: &[u8]) -> Option<Self> {
+    pub fn latin1(slice: &[u8]) -> Option<Self> {
         if let Some(inner) = StringInner::latin1(slice) {
             return Some(Self { inner });
         }
@@ -56,7 +56,7 @@ impl YSString {
     }
 
     #[must_use]
-    pub fn new_wtf16(slice: &[u16]) -> Option<Self> {
+    pub fn wtf16(slice: &[u16]) -> Option<Self> {
         if let Some(inner) = StringInner::wtf16(slice) {
             return Some(Self { inner });
         }
