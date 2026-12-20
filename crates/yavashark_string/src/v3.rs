@@ -141,7 +141,7 @@ impl YSString {
     }
 
     /// returns the length assuming it would be stored inline
-    fn len_inline(self) -> u32 {
+    const fn len_inline(self) -> u32 {
         let mut bits = self.inner.as_bits();
 
         bits -= 0x0000_0101_0101_0101;
