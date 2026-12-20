@@ -19,7 +19,7 @@ mod rope;
 mod slice;
 mod wtf;
 
-use crate::v3::external::{ExternalLatin1, ExternalWtf16};
+use crate::v3::external::{ExternalLatin1, ExternalWtf16, Latin1Drop, Wtf16Drop};
 use crate::v3::gc::{Gc, Refed};
 use crate::v3::header::{StringHeader, Type};
 use crate::v3::inner::{
@@ -64,6 +64,20 @@ impl YSString {
         let wtf16 = Wtf16String::new(slice)?;
 
         Some(Self::create(wtf16.cast()))
+    }
+
+    #[must_use]
+    pub fn ext_latin1(data: *const u8, len: u32, drop: Latin1Drop) -> Option<Self> {
+        let ext = ExternalLatin1::new(data, len, drop)?;
+
+        Some(Self::create(ext.cast()))
+    }
+
+    #[must_use]
+    pub fn ext_wtf16(data: *const u16, len: u32, drop: Wtf16Drop) -> Option<Self> {
+        let ext = ExternalWtf16::new(data, len, drop)?;
+
+        Some(Self::create(ext.cast()))
     }
 
     #[must_use]
