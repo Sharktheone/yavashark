@@ -4,6 +4,7 @@ use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 use std::{alloc, slice};
+use crate::v3::header::TypeAndLen;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -49,8 +50,12 @@ impl Wtf16String {
 
         let slf = Self::with_capacity(cap)?;
 
-        unsafe {
-            Self::write(slf.as_ptr(), str);
+        let success = unsafe {
+            Self::write(slf.as_ptr(), str)
+        };
+
+        if !success {
+            return None;
         }
 
         Some(slf)
@@ -97,14 +102,32 @@ impl Wtf16String {
         }
     }
 
-    unsafe fn write(slf: NonNull<Self>, str: &[u16]) {
+    unsafe fn write(slf: NonNull<Self>, str: &[u16]) -> bool {
         unsafe {
             let offset = (*slf.as_ptr()).header.ty_len.len() as usize;
 
             let data = Self::get_data_ptr(slf);
 
             data[offset..offset + str.len()].copy_from_slice(str);
+
+            let len = offset + str.len();
+
+            if len > TypeAndLen::LEN_MAX as usize {
+                return false
+            }
+
+            let len = len as u32;
+
+
+
+
+            (*slf.as_ptr()).header.ty_len.set_len(len);
+
+
+            (*slf.as_ptr()).write = len;
         }
+
+        true
     }
 
     unsafe fn drop(slf: NonNull<Self>) {
