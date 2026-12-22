@@ -1,6 +1,5 @@
-use crate::v3::gc::Gc;
 use crate::v3::StringHeader;
-
+use crate::v3::gc::Gc;
 
 pub type Latin1Drop = Option<unsafe extern "C" fn(*const u8, u32)>;
 
@@ -37,8 +36,6 @@ impl Drop for ExternalLatin1 {
         }
     }
 }
-
-
 
 pub type Wtf16Drop = Option<unsafe extern "C" fn(*const u16, u32)>;
 

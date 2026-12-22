@@ -1,11 +1,11 @@
 use crate::v3::gc::Gc;
+use crate::v3::header::TypeAndLen;
 use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ops::Deref;
 use std::ptr::NonNull;
 use std::{alloc, slice};
-use crate::v3::header::TypeAndLen;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -51,9 +51,7 @@ impl Latin1String {
 
         let slf = Self::with_capacity(cap)?;
 
-        let success = unsafe {
-            Self::write(slf.as_ptr(), str)
-        };
+        let success = unsafe { Self::write(slf.as_ptr(), str) };
 
         if !success {
             return None;

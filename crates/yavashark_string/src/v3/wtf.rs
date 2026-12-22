@@ -1,10 +1,10 @@
 use crate::v3::gc::Gc;
+use crate::v3::header::TypeAndLen;
 use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 use std::{alloc, slice};
-use crate::v3::header::TypeAndLen;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -50,9 +50,7 @@ impl Wtf16String {
 
         let slf = Self::with_capacity(cap)?;
 
-        let success = unsafe {
-            Self::write(slf.as_ptr(), str)
-        };
+        let success = unsafe { Self::write(slf.as_ptr(), str) };
 
         if !success {
             return None;
@@ -113,16 +111,12 @@ impl Wtf16String {
             let len = offset + str.len();
 
             if len > TypeAndLen::LEN_MAX as usize {
-                return false
+                return false;
             }
 
             let len = len as u32;
 
-
-
-
             (*slf.as_ptr()).header.ty_len.set_len(len);
-
 
             (*slf.as_ptr()).write = len;
         }

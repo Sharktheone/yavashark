@@ -10,6 +10,7 @@
 
 // There should also be an optimization which the interpreter can do when it sees that a string is being mutated while not being shared.
 
+mod algorithm;
 mod external;
 mod gc;
 mod header;
@@ -17,9 +18,8 @@ mod inner;
 mod latin1;
 mod rope;
 mod slice;
-mod wtf;
 mod test;
-mod algorithm;
+mod wtf;
 
 use crate::v3::external::{ExternalLatin1, ExternalWtf16, Latin1Drop, Wtf16Drop};
 use crate::v3::gc::{Gc, Refed};

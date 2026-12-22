@@ -1,12 +1,10 @@
-use std::cmp::Ordering;
-use crate::v3::algorithm::element::CodePoint;
 use crate::v3::YSString;
+use crate::v3::algorithm::element::CodePoint;
+use std::cmp::Ordering;
 
 fn contains(str: YSString, needle: YSString) -> bool {
     false
 }
-
-
 
 #[inline]
 fn direct_contains<A: CodePoint, B: CodePoint>(str: &[A], needle: &[B]) -> bool {
@@ -33,4 +31,3 @@ fn direct_contains<A: CodePoint, B: CodePoint>(str: &[A], needle: &[B]) -> bool 
 
     false
 }
-
