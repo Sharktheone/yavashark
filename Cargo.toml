@@ -28,7 +28,6 @@ yavashark_profiler = { path = "crates/yavashark_profiler", optional = true }
 yavashark_swc_validator = { path = "crates/yavashark_swc_validator" }
 yavashark_compiler = { path = "crates/yavashark_compiler", optional = true }
 swc_ecma_ast = "31.0.0"
-memmap2 = "0.9.9"
 
 
 
