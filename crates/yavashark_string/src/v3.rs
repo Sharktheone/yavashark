@@ -18,6 +18,7 @@ mod latin1;
 mod rope;
 mod slice;
 mod wtf;
+mod test;
 mod algorithm;
 
 use crate::v3::external::{ExternalLatin1, ExternalWtf16, Latin1Drop, Wtf16Drop};
