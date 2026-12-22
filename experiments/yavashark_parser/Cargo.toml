@@ -9,3 +9,6 @@ license = "MIT"
 [dependencies]
 yavashark_lexer = { path = "../../docs/yavashark_lexer" }
 slotmap = "1.0.7"
+
+[lints]
+workspace = true
