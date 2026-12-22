@@ -13,9 +13,7 @@ use yavashark_interpreter::eval::InterpreterEval;
 pub fn main() -> ExitCode {
     let path = std::env::args().nth(1).expect("Please provide a file path");
 
-    let file = std::fs::File::open(&path).expect("Failed to open file");
-    let mmap = unsafe { memmap2::Mmap::map(&file).expect("Failed to map file") };
-    let input = str::from_utf8(&mmap).expect("Failed to read file as UTF-8");
+    let input = std::fs::read_to_string(&path).expect("Failed to read file as string");
 
     if input.is_empty() {
         return ExitCode::SUCCESS;
