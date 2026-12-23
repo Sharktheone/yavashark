@@ -5,6 +5,8 @@ use std::alloc::Layout;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 use std::{alloc, slice};
+use std::ops::Deref;
+use crate::v3::latin1::Latin1String;
 
 #[repr(C)]
 #[derive(Debug)]
@@ -130,5 +132,12 @@ impl Wtf16String {
 
             alloc::dealloc(slf.cast().as_ptr(), layout);
         }
+    }
+}
+
+impl Deref for Wtf16String {
+    type Target = [u16];
+    fn deref(&self) -> &Self::Target {
+        unsafe { Self::get_data_ptr_ref(NonNull::from_ref(self)) }
     }
 }
