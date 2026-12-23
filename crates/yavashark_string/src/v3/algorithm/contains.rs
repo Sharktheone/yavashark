@@ -1,9 +1,36 @@
-use crate::v3::YSString;
+use crate::v3::{InnerRef, YSString};
 use crate::v3::algorithm::element::CodePoint;
 use std::cmp::Ordering;
 
 fn contains(str: YSString, needle: YSString) -> bool {
-    false
+    match (str.get_ref(), needle.get_ref()) {
+        (InnerRef::Latin1(str), InnerRef::Latin1(needle)) => {
+            let str = unsafe { str.as_ref() };
+            let needle = unsafe { needle.as_ref() };
+
+
+            direct_contains(str.as_ref(), needle.as_ref())
+        }
+        (InnerRef::Wtf16(str), InnerRef::Wtf16(needle)) => {
+            let str = unsafe { str.as_ref() };
+            let needle = unsafe { needle.as_ref() };
+
+            direct_contains(str.as_ref(), needle.as_ref())
+        }
+        (InnerRef::Latin1(str), InnerRef::Wtf16(needle)) => {
+            let str = unsafe { str.as_ref() };
+            let needle = unsafe { needle.as_ref() };
+
+            direct_contains(str.as_ref(), needle.as_ref())
+        }
+        (InnerRef::Wtf16(str), InnerRef::Latin1(needle)) => {
+            let str = unsafe { str.as_ref() };
+            let needle = unsafe { needle.as_ref() };
+
+            direct_contains(str.as_ref(), needle.as_ref())
+        }
+        _ => false,
+    }
 }
 
 #[inline]
