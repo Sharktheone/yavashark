@@ -46,6 +46,13 @@ pub struct YSString {
 }
 
 impl YSString {
+    pub const fn new() -> Self {
+        Self {
+            inner: StringInner::empty(),
+        }
+    }
+    
+    
     #[must_use]
     pub fn latin1(slice: &[u8]) -> Option<Self> {
         if let Some(inner) = StringInner::latin1(slice) {
@@ -91,6 +98,10 @@ impl YSString {
 
     #[must_use]
     pub fn slice(self, range: Range<u32>) -> Option<Self> {
+        if range.len() == 0 {
+            return Self::new();
+        }
+        
         let slice = SliceString::new(self, range)?;
 
         Some(Self::create(slice.cast()))

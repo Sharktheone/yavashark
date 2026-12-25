@@ -137,6 +137,10 @@ impl StringInner {
         }
     }
 
+    pub const fn empty() -> Self {
+        Self { data: LATIN1_TAG }
+    }
+
     pub fn latin1<T: Latin1>(data: T) -> T::Ret {
         data.get()
     }
