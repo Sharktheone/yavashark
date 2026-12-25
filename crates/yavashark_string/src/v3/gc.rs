@@ -25,6 +25,10 @@ impl<T> Gc<T> {
         val.into()
     }
 
+    pub const fn from_ptr(ptr: NonNull<T>) -> Self {
+        Self(ptr)
+    }
+
     pub const fn cast<U>(self) -> Gc<U> {
         Gc(self.0.cast())
     }

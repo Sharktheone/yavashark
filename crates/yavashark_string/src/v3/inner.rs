@@ -203,7 +203,7 @@ impl StringInner {
 
             let nn = NonNull::with_exposed_provenance(ns);
 
-            Refed::new(nn.into())
+            Refed::new(Gc::from_ptr(nn))
         }
     }
 
@@ -215,7 +215,7 @@ impl StringInner {
         }
     }
 
-    pub fn as_repr(&self) -> StringRepr<'_> {
+    pub const fn as_repr(&self) -> StringRepr<'_> {
         match self.ty() {
             InnerType::Ptr => {
                 let ptr = unsafe { self.to_ptr() };
