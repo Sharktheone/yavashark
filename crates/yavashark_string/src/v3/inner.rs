@@ -229,7 +229,7 @@ impl StringInner {
                     data[i] = ((self.data >> (i * 8)) & 0xFF) as u8;
                     i += 1;
                 }
-                StringRepr::Latin1(data.into())
+                StringRepr::Latin1(Latin1Str::new(data))
             }
             InnerType::Wtf16 => {
                 let mut data = [0u16; 3];
@@ -238,7 +238,7 @@ impl StringInner {
                     data[i] = ((self.data >> (i * 16)) & 0xFFFF) as u16;
                     i += 1;
                 }
-                StringRepr::Wtf16(data.into())
+                StringRepr::Wtf16(Wtf16Str::new(data))
             }
         }
     }
