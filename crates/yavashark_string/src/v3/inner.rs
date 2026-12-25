@@ -215,7 +215,7 @@ impl StringInner {
         }
     }
 
-    pub const fn as_repr(&self) -> StringRepr<'_> {
+    pub fn as_repr(&self) -> StringRepr<'_> {
         match self.ty() {
             InnerType::Ptr => {
                 let ptr = unsafe { self.to_ptr() };
