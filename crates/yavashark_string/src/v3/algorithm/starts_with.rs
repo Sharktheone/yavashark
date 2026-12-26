@@ -5,4 +5,3 @@ use std::cmp::Ordering;
 fn starts_with(str: YSString, prefix: YSString) -> bool {
     false
 }
-

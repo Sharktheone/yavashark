@@ -1,12 +1,12 @@
 use crate::v3::gc::Gc;
 use crate::v3::header::TypeAndLen;
+use crate::v3::latin1::Latin1String;
 use crate::v3::{StringHeader, Type};
 use std::alloc::Layout;
 use std::marker::PhantomData;
+use std::ops::Deref;
 use std::ptr::NonNull;
 use std::{alloc, slice};
-use std::ops::Deref;
-use crate::v3::latin1::Latin1String;
 
 #[repr(C)]
 #[derive(Debug)]

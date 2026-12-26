@@ -1,5 +1,5 @@
-use crate::v3::{InnerRef, YSString};
 use crate::v3::algorithm::element::CodePoint;
+use crate::v3::{InnerRef, YSString};
 use std::cmp::Ordering;
 
 fn contains(str: YSString, needle: YSString) -> bool {
@@ -7,7 +7,6 @@ fn contains(str: YSString, needle: YSString) -> bool {
         (InnerRef::Latin1(str), InnerRef::Latin1(needle)) => {
             let str = unsafe { str.as_ref() };
             let needle = unsafe { needle.as_ref() };
-
 
             direct_contains(str.as_ref(), needle.as_ref())
         }

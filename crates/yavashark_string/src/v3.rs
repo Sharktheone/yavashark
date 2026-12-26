@@ -51,8 +51,7 @@ impl YSString {
             inner: StringInner::empty(),
         }
     }
-    
-    
+
     #[must_use]
     pub fn latin1(slice: &[u8]) -> Option<Self> {
         if let Some(inner) = StringInner::latin1(slice) {
@@ -101,7 +100,7 @@ impl YSString {
         if range.len() == 0 {
             return Self::new();
         }
-        
+
         let slice = SliceString::new(self, range)?;
 
         Some(Self::create(slice.cast()))
