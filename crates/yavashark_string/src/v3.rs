@@ -97,8 +97,8 @@ impl YSString {
 
     #[must_use]
     pub fn slice(self, range: Range<u32>) -> Option<Self> {
-        if range.len() == 0 {
-            return Self::new();
+        if range.is_empty() {
+            return Some(Self::new());
         }
 
         let slice = SliceString::new(self, range)?;
