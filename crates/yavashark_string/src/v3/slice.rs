@@ -12,13 +12,25 @@ pub struct SliceString {
 }
 
 impl SliceString {
-    pub fn new(str: YSString, range: Range<u32>) -> Option<Gc<Self>> {
+    pub fn new(str: YSString, range: Range<u32>) -> Option<YSString> {
         let ptr = match str.inner.as_repr() {
             StringRepr::Latin1(latin1) => {
-                todo!()
+                let r = range.start as usize..range.end as usize;
+
+                let str = latin1.as_ref().get(r)?;
+
+                let inner = StringInner::latin1(str)?;
+
+                return Some(YSString { inner });
             }
             StringRepr::Wtf16(wtf16) => {
-                todo!()
+                let r = range.start as usize..range.end as usize;
+
+                let str = wtf16.as_ref().get(r)?;
+
+                let inner = StringInner::wtf16(str)?;
+
+                return Some(YSString { inner });
             }
             StringRepr::Ptr(refed) => refed,
         };
@@ -35,20 +47,20 @@ impl SliceString {
             let new_start = slice.start + range.start;
             let new_len = range.end - range.start;
 
-            return Some(Gc::new(Self {
+            return Some(YSString::create(Gc::new(Self {
                 header: StringHeader::slice(new_len)?,
                 start: new_start,
                 ptr: slice.ptr,
-            }));
+            }).cast()));
         }
 
         let len = range.end - range.start;
 
-        Some(Gc::new(Self {
+        Some(YSString::create(Gc::new(Self {
             header: StringHeader::slice(len)?,
             start: range.start,
             ptr: str.inner,
-        }))
+        }).cast()))
     }
 
     pub const fn len(&self) -> u32 {
