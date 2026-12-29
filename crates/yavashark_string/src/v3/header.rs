@@ -183,6 +183,14 @@ macro_rules! cast {
 }
 
 impl<'a> Refed<'a, StringHeader> {
+    pub fn ty(&self) -> Type {
+        let r = unsafe { self.as_ref() };
+
+        r.ty()
+    }
+    
+    
+    
     cast!(as_latin1, Latin1, Latin1String);
     cast!(as_wtf16, Wtf16, Wtf16String);
     cast!(as_slice, Slice, SliceString);
