@@ -8,7 +8,7 @@ use std::ops::Range;
 pub struct SliceString {
     header: StringHeader,
     start: u32,
-    ptr: StringInner,
+    ptr: Gc<StringHeader>,
 }
 
 impl SliceString {
@@ -59,7 +59,7 @@ impl SliceString {
         Some(YSString::create(Gc::new(Self {
             header: StringHeader::slice(len)?,
             start: range.start,
-            ptr: str.inner,
+            ptr: ptr.gc(),
         }).cast()))
     }
 
