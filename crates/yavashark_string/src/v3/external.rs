@@ -1,3 +1,4 @@
+use std::ops::Deref;
 use crate::v3::StringHeader;
 use crate::v3::gc::Gc;
 
@@ -24,6 +25,14 @@ impl ExternalLatin1 {
 
     pub const fn len(&self) -> u32 {
         self.header.ty_len.len()
+    }
+}
+
+impl Deref for ExternalLatin1 {
+    type Target = [u8];
+
+    fn deref(&self) -> &Self::Target {
+        unsafe { std::slice::from_raw_parts(self.data, self.len() as usize) }
     }
 }
 
@@ -70,5 +79,13 @@ impl Drop for ExternalWtf16 {
                 drop(self.data, self.len());
             }
         }
+    }
+}
+
+impl Deref for ExternalWtf16 {
+    type Target = [u16];
+
+    fn deref(&self) -> &Self::Target {
+        unsafe { std::slice::from_raw_parts(self.data, self.len() as usize) }
     }
 }
