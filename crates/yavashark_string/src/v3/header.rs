@@ -169,6 +169,7 @@ impl Debug for StringHeader {
 
 macro_rules! cast {
     ($name:ident, $ty:ident, $str:ty) => {
+        #[inline]
         pub fn $name(self) -> Option<Refed<'a, $str>> {
             //TODO: in theory someone could cast a Refed<'a, u32> to Self but i guess this is out of scope
             let r = unsafe { self.as_ref() };
@@ -178,6 +179,18 @@ macro_rules! cast {
             }
 
             Some(self.cast())
+        }
+    };
+}
+
+macro_rules! ucast {
+    ($name:ident, $ty:ident, $str:ty) => {
+        #[inline]
+        pub unsafe fn $name(self) -> Refed<'a, $str> {
+            //TODO: in theory someone could cast a Refed<'a, u32> to Self but i guess this is out of scope
+            let r = unsafe { self.as_ref() };
+
+            self.cast()
         }
     };
 }
@@ -197,4 +210,11 @@ impl<'a> Refed<'a, StringHeader> {
     cast!(as_rope, Rope, RopeString);
     cast!(as_ext_latin1, ExternalLatin1, ExternalLatin1);
     cast!(as_ext_wtf16, ExternalWtf16, ExternalWtf16);
+
+    ucast!(as_latin1_unchecked, Latin1, Latin1String);
+    ucast!(as_wtf16_unchecked, Wtf16, Wtf16String);
+    ucast!(as_slice_unchecked, Slice, SliceString);
+    ucast!(as_rope_unchecked, Rope, RopeString);
+    ucast!(as_ext_latin1_unchecked, ExternalLatin1, ExternalLatin1);
+    ucast!(as_ext_wtf16_unchecked, ExternalWtf16, ExternalWtf16);
 }
