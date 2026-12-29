@@ -103,7 +103,7 @@ impl YSString {
 
         let slice = SliceString::new(self, range)?;
 
-        Some(Self::create(slice.cast()))
+        Some(slice)
     }
 
     #[must_use]
