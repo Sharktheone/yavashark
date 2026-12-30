@@ -193,3 +193,17 @@ enum InnerRef<'a> {
     ExternalLatin1(Refed<'a, ExternalLatin1>),
     ExternalWtf16(Refed<'a, ExternalWtf16>),
 }
+
+
+struct SlicedRope<'a> {
+    rope: &'a RopeString,
+    start: u32,
+    len: u32,
+}
+
+enum StrRef<'a> {
+    Latin1(&'a [u8]),
+    Wtf16(&'a [u16]),
+    Rope(&'a RopeString),
+    Slice(SlicedRope<'a>),
+}
