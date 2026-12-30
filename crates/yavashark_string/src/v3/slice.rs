@@ -1,6 +1,6 @@
-use crate::v3::gc::Gc;
+use crate::v3::gc::{Gc, Refed};
 use crate::v3::inner::{StringInner, StringRepr};
-use crate::v3::{StringHeader, Type, YSString};
+use crate::v3::{StrRef, StringHeader, Type, YSString};
 use std::ops::Range;
 
 #[repr(C)]
@@ -69,5 +69,23 @@ impl SliceString {
 
     pub const fn is_empty(&self) -> bool {
         self.len() == 0
+    }
+
+    #[inline]
+    pub fn inner_ref(&self) -> StrRef {
+        let r = Refed::new(self.ptr);
+
+        match r.ty() {
+            Type::Latin1 => StrRef::Latin1(unsafe { r.as_latin1_unchecked().as_ref() }.as_ref()),
+            Type::Wtf16 => StrRef::Wtf16(unsafe { r.as_wtf16_unchecked().as_ref() }.as_ref()),
+            Type::Slice =>  {
+                // This should in theory never happen, but we still need to handle it for safety
+                unsafe { r.as_slice_unchecked().as_ref() }.inner_ref()
+                
+            },
+            Type::Rope => StrRef::Rope(unsafe { r.as_rope_unchecked().as_ref() }),
+            Type::ExternalLatin1 => StrRef::Latin1(unsafe { r.as_ext_latin1_unchecked().as_ref() }.as_ref()),
+            Type::ExternalWtf16 => StrRef::Wtf16(unsafe { r.as_ext_wtf16_unchecked().as_ref() }.as_ref()),
+        } 
     }
 }
