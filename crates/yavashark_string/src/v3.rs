@@ -135,6 +135,10 @@ impl YSString {
     const fn from_inner(inner: StringInner) -> Self {
         Self { inner }
     }
+    
+    fn as_ptr(&self) -> Option<Refed<StringHeader>> {
+        self.inner.as_ptr()
+    }
 
     fn get_ref(&'_ self) -> InnerRef<'_> {
         unsafe {
