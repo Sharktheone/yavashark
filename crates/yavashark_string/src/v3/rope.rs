@@ -7,24 +7,29 @@ use std::ptr::NonNull;
 #[derive(Debug, Clone)]
 pub struct RopeString {
     header: StringHeader,
-    left: StringInner,
-    right: StringInner,
+    left: Gc<StringHeader>,
+    right: Gc<StringHeader>,
 }
 
 impl RopeString {
     pub fn new(a: YSString, b: YSString) -> Option<Gc<RopeString>> {
+
+        //TODO: handle inline strings
+        let ap = a.as_ptr()?.gc();
+        let bp = b.as_ptr()?.gc();
+
         Some(Gc::new(Self {
             header: StringHeader::rope(a.len() + b.len())?,
-            left: a.inner,
-            right: b.inner,
+            left: ap,
+            right: bp,
         }))
     }
 
-    pub const fn right(&self) -> YSString {
-        YSString::from_inner(self.right)
+    pub fn right(&self) -> YSString {
+        YSString::create(self.right)
     }
 
-    pub const fn left(&self) -> YSString {
-        YSString::from_inner(self.left)
+    pub fn left(&self) -> YSString {
+        YSString::create(self.left)
     }
 }
