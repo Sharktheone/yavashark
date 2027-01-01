@@ -19,8 +19,8 @@ fn lw_starts_with(str: &[u8], prefix: &[u16]) -> bool {
         return false;
     }
 
-
-    str.iter().copied()
+    str.iter()
+        .copied()
         .zip(prefix.iter().copied())
         .all(|(a, b)| u16::from(a) == b)
 }
@@ -30,8 +30,8 @@ fn wl_starts_with(str: &[u16], prefix: &[u8]) -> bool {
         return false;
     }
 
-
-    str.iter().copied()
+    str.iter()
+        .copied()
         .zip(prefix.iter().copied())
         .all(|(a, b)| a == u16::from(b))
 }

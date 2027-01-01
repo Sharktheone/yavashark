@@ -135,7 +135,7 @@ impl YSString {
     const fn from_inner(inner: StringInner) -> Self {
         Self { inner }
     }
-    
+
     fn as_ptr(&self) -> Option<Refed<StringHeader>> {
         self.inner.as_ptr()
     }
@@ -197,7 +197,6 @@ enum InnerRef<'a> {
     ExternalLatin1(Refed<'a, ExternalLatin1>),
     ExternalWtf16(Refed<'a, ExternalWtf16>),
 }
-
 
 struct SlicedRope<'a> {
     rope: &'a RopeString,

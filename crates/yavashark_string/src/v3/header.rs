@@ -201,9 +201,7 @@ impl<'a> Refed<'a, StringHeader> {
 
         r.ty()
     }
-    
-    
-    
+
     cast!(as_latin1, Latin1, Latin1String);
     cast!(as_wtf16, Wtf16, Wtf16String);
     cast!(as_slice, Slice, SliceString);

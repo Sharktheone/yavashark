@@ -1,6 +1,6 @@
-use std::ops::Deref;
 use crate::v3::StringHeader;
 use crate::v3::gc::Gc;
+use std::ops::Deref;
 
 pub type Latin1Drop = Option<unsafe extern "C" fn(*const u8, u32)>;
 

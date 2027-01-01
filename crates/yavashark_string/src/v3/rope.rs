@@ -13,7 +13,6 @@ pub struct RopeString {
 
 impl RopeString {
     pub fn new(a: YSString, b: YSString) -> Option<Gc<RopeString>> {
-
         //TODO: handle inline strings
         let ap = a.as_ptr()?.gc();
         let bp = b.as_ptr()?.gc();

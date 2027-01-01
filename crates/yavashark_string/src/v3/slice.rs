@@ -47,20 +47,26 @@ impl SliceString {
             let new_start = slice.start + range.start;
             let new_len = range.end - range.start;
 
-            return Some(YSString::create(Gc::new(Self {
-                header: StringHeader::slice(new_len)?,
-                start: new_start,
-                ptr: slice.ptr,
-            }).cast()));
+            return Some(YSString::create(
+                Gc::new(Self {
+                    header: StringHeader::slice(new_len)?,
+                    start: new_start,
+                    ptr: slice.ptr,
+                })
+                .cast(),
+            ));
         }
 
         let len = range.end - range.start;
 
-        Some(YSString::create(Gc::new(Self {
-            header: StringHeader::slice(len)?,
-            start: range.start,
-            ptr: ptr.gc(),
-        }).cast()))
+        Some(YSString::create(
+            Gc::new(Self {
+                header: StringHeader::slice(len)?,
+                start: range.start,
+                ptr: ptr.gc(),
+            })
+            .cast(),
+        ))
     }
 
     pub const fn len(&self) -> u32 {
@@ -78,14 +84,17 @@ impl SliceString {
         match r.ty() {
             Type::Latin1 => StrRef::Latin1(unsafe { r.as_latin1_unchecked().as_ref() }.as_ref()),
             Type::Wtf16 => StrRef::Wtf16(unsafe { r.as_wtf16_unchecked().as_ref() }.as_ref()),
-            Type::Slice =>  {
+            Type::Slice => {
                 // This should in theory never happen, but we still need to handle it for safety
                 unsafe { r.as_slice_unchecked().as_ref() }.inner_ref()
-                
-            },
+            }
             Type::Rope => StrRef::Rope(unsafe { r.as_rope_unchecked().as_ref() }),
-            Type::ExternalLatin1 => StrRef::Latin1(unsafe { r.as_ext_latin1_unchecked().as_ref() }.as_ref()),
-            Type::ExternalWtf16 => StrRef::Wtf16(unsafe { r.as_ext_wtf16_unchecked().as_ref() }.as_ref()),
-        } 
+            Type::ExternalLatin1 => {
+                StrRef::Latin1(unsafe { r.as_ext_latin1_unchecked().as_ref() }.as_ref())
+            }
+            Type::ExternalWtf16 => {
+                StrRef::Wtf16(unsafe { r.as_ext_wtf16_unchecked().as_ref() }.as_ref())
+            }
+        }
     }
 }
